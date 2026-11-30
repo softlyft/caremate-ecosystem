@@ -10,7 +10,12 @@ export type {
   ResolvedAd,
 } from '@/domains/ads/types';
 export { adsRepository } from '@/domains/ads/repository';
-export { getAdMobBannerUnitId, ADMOB_TEST_BANNER_UNIT } from '@/domains/ads/admob-config';
+export {
+  getAdMobBannerUnitId,
+  isAdMobForceLive,
+  formatAdMobUnitDebugLabel,
+  ADMOB_TEST_BANNER_UNIT,
+} from '@/domains/ads/admob-config';
 export {
   initializeAdsConsentAndSdk,
   isAdsConsentReady,

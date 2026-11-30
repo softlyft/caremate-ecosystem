@@ -26,6 +26,12 @@ function requireLiveAdMobAppId(platform: 'android' | 'ios', value: string | unde
       `EXPO_PUBLIC_ADMOB_APP_ID_${platform.toUpperCase()} must not use Google sample IDs in production`,
     );
   }
+  // App IDs use ~ ; ad unit IDs use /. Catch the common mix-up early.
+  if (!trimmed.includes('~') || trimmed.includes('/')) {
+    throw new Error(
+      `EXPO_PUBLIC_ADMOB_APP_ID_${platform.toUpperCase()} must be an App ID (ca-app-pub-…~…), not a banner unit (…/…)`,
+    );
+  }
   return trimmed;
 }
 
@@ -45,8 +51,12 @@ const PRODUCTION_BANNER_UNIT_ENVS = [
   'EXPO_PUBLIC_ADMOB_BANNER_PERIOD_FOOTER',
 ] as const;
 
-function requireLiveAdMobBannerUnits(): void {
-  for (const name of PRODUCTION_BANNER_UNIT_ENVS) {
+const ANDROID_BANNER_UNIT_ENVS = PRODUCTION_BANNER_UNIT_ENVS.filter(
+  (name) => name !== 'EXPO_PUBLIC_ADMOB_BANNER_UNIT_IOS',
+);
+
+function requireLiveAdMobBannerUnits(names: readonly string[]): void {
+  for (const name of names) {
     const trimmed = process.env[name]?.trim() ?? '';
     if (!trimmed) {
       throw new Error(`${name} is required when EXPO_PUBLIC_APP_ENV=production`);
@@ -95,14 +105,22 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const variantLabel = isDev ? ' (Dev)' : '';
   const isProductionAppEnv =
     (process.env.EXPO_PUBLIC_APP_ENV ?? process.env.APP_ENV ?? '').trim() === 'production';
-  const androidAppId = isProductionAppEnv
-    ? requireLiveAdMobAppId('android', process.env.EXPO_PUBLIC_ADMOB_APP_ID_ANDROID)
-    : GOOGLE_SAMPLE_ANDROID_APP_ID;
-  const iosAppId = isProductionAppEnv
-    ? requireLiveAdMobAppId('ios', process.env.EXPO_PUBLIC_ADMOB_APP_ID_IOS)
-    : GOOGLE_SAMPLE_IOS_APP_ID;
-  if (isProductionAppEnv) {
-    requireLiveAdMobBannerUnits();
+  /** Local isolation: live Android App ID + banners; iOS may stay sample until ready. */
+  const forceLiveAdMob = process.env.EXPO_PUBLIC_ADMOB_FORCE_LIVE === '1';
+  const androidAppId =
+    isProductionAppEnv || forceLiveAdMob
+      ? requireLiveAdMobAppId('android', process.env.EXPO_PUBLIC_ADMOB_APP_ID_ANDROID)
+      : GOOGLE_SAMPLE_ANDROID_APP_ID;
+  const iosAppId =
+    isProductionAppEnv && !forceLiveAdMob
+      ? requireLiveAdMobAppId('ios', process.env.EXPO_PUBLIC_ADMOB_APP_ID_IOS)
+      : GOOGLE_SAMPLE_IOS_APP_ID;
+  if (isProductionAppEnv || forceLiveAdMob) {
+    requireLiveAdMobBannerUnits(
+      forceLiveAdMob && !process.env.EXPO_PUBLIC_ADMOB_BANNER_UNIT_IOS?.trim()
+        ? ANDROID_BANNER_UNIT_ENVS
+        : PRODUCTION_BANNER_UNIT_ENVS,
+    );
   }
 
   const plugins: NonNullable<ExpoConfig['plugins']> = [...(base.plugins ?? [])];

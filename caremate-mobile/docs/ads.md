@@ -182,9 +182,31 @@ IDs are chosen by **app env**, not `__DEV__` alone:
 
 | Binary | `EXPO_PUBLIC_APP_ENV` | App ID (Info.plist / manifest) | Banner units |
 |--------|----------------------|--------------------------------|--------------|
-| Metro / local | `development` | Google sample | Google sample |
+| Metro / local | `development` | Google sample | Google sample (unless force-live) |
 | `main` TestFlight / sideload APK | `testflight` / `development` | Google sample | Google sample |
 | `prod` App Store / Play | `production` | Live `EXPO_PUBLIC_ADMOB_APP_ID_*` (required — **no sample fallback**) | `EXPO_PUBLIC_ADMOB_BANNER_*` secrets |
+
+### Store builds vs `__DEV__`
+
+Play / App Store binaries are compiled with **`__DEV__ === false`**. Live banner units are used when `EXPO_PUBLIC_APP_ENV=production` (set on the `prod` CI environment). Metro / local JS keeps `__DEV__` true, so sample units are forced unless `EXPO_PUBLIC_ADMOB_FORCE_LIVE=1`. **`__DEV__` does not block store ads.**
+
+`assert-production-mobile-env.sh` (store CI) refuses sample IDs, App IDs shaped like banner units (`…/…`), and `EXPO_PUBLIC_ADMOB_FORCE_LIVE` / `EXPO_PUBLIC_ADMOB_DEBUG_TOAST`.
+
+### AdMob app readiness (Play / App Store link)
+
+Google may **limit or withhold fill** until the AdMob app is linked to a supported store listing and passes app readiness review (often a few days). The SDK still receives requests; failures show up as `load_error` in `ad_events` / admin Ads stats. This is an AdMob account/state issue, not the CareMate `__DEV__` gate.
+
+### Local isolation with live IDs
+
+Metro sets `__DEV__`, which normally **always** forces Google’s sample banner unit — that is why non-prod test ads work even when live secrets are in `.env`. To exercise **live** units on a local device:
+
+1. In gitignored `.env.local`: `EXPO_PUBLIC_APP_ENV=production`, live `EXPO_PUBLIC_ADMOB_APP_ID_*` (must use `~`, not `/`) + banner unit env vars, and `EXPO_PUBLIC_ADMOB_FORCE_LIVE=1`.
+2. `npx expo prebuild --clean` so the native App ID is live (unit ID alone is not enough). Android-only: leave iOS App ID empty under force-live.
+3. `npx expo run:ios` / `run:android` (not Expo Go). Portal: one slot → `admob`; free/guest + online.
+4. Read the on-device debug caption / failure toast (`request` / `loaded` / `load_error`). Do not click live ads; register a test device in AdMob if iterating.
+5. When finished: remove `FORCE_LIVE`, restore `EXPO_PUBLIC_APP_ENV=development`, re-prebuild. **Never** ship force-live or `EXPO_PUBLIC_ADMOB_DEBUG_TOAST` to store CI.
+
+Failure toast appears for `__DEV__`, force-live, or `EXPO_PUBLIC_ADMOB_DEBUG_TOAST=1` only — not for normal store users (no-fill would spam).
 
 ### GitHub secrets
 
