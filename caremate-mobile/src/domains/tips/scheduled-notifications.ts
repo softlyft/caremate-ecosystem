@@ -8,7 +8,7 @@ import { useSettingsStore } from '@/domains/profile/store';
 import { addDays, parseDateKey, toDateKey } from '@/mini-apps/_kit/date-utils';
 
 export const DAILY_TIP_NOTIFICATION_PREFIX = 'tip:';
-export const DAILY_TIP_HOME_PATH = '/(app)/(tabs)/';
+export const DAILY_TIP_HOME_PATH = '/(app)/(tabs)';
 const DEFAULT_HORIZON_DAYS = 7;
 const REMINDER_HOUR = 8;
 
@@ -29,7 +29,7 @@ function atLocalHour(date: Date, hour: number): Date {
  * Schedules one local DATE trigger per tip body at 08:00 device-local.
  */
 export function collectDailyTipScheduledNotifications(params: {
-  tips: Array<{ dateKey: string; body: string }>;
+  tips: { dateKey: string; body: string }[];
   now?: Date;
   title?: string;
   reminderHour?: number;
@@ -115,7 +115,7 @@ export async function syncDailyTipScheduledNotifications(params: {
 
     const now = params.now ?? new Date();
     const horizonDays = params.horizonDays ?? DEFAULT_HORIZON_DAYS;
-    const tips: Array<{ dateKey: string; body: string }> = [];
+    const tips: { dateKey: string; body: string }[] = [];
 
     for (let offset = 0; offset < horizonDays; offset += 1) {
       const day = addDays(now, offset);
