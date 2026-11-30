@@ -11,11 +11,7 @@ import { isOnline } from '@/sync/network';
 const loggedAdMobSkips = new Set<string>();
 
 export type AdMobSkipReason =
-  | 'premium'
-  | 'offline'
-  | 'consent_denied'
-  | 'missing_unit_id'
-  | 'slot_suppressed';
+  'premium' | 'offline' | 'consent_denied' | 'missing_unit_id' | 'slot_suppressed';
 
 /**
  * Resolve what to show in a banner slot.
