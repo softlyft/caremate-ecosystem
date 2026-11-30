@@ -126,15 +126,12 @@ export function AdMobBanner({ slotId, unitId }: AdMobBannerProps) {
       return;
     }
     requestedKey.current = key;
-    if (forceLive) {
-      setDebugStatus(`request · ${formatAdMobUnitDebugLabel(unitId)}`);
-    }
     void trackAdMobRequest({
       userId: eventUserId,
       slotId,
       unitId,
     });
-  }, [adsModule, bannerWidth, eventUserId, failed, forceLive, reloadKey, slotId, unitId]);
+  }, [adsModule, bannerWidth, eventUserId, failed, reloadKey, slotId, unitId]);
 
   const onLayout = (event: LayoutChangeEvent) => {
     const nextWidth = Math.floor(event.nativeEvent.layout.width);
