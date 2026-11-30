@@ -55,6 +55,17 @@ export const config = {
   posthogEnableInDev: process.env.EXPO_PUBLIC_POSTHOG_ENABLE_IN_DEV === '1',
   admobAppIdAndroid,
   admobAppIdIos,
+  /**
+   * Local isolation only: allow live banner unit IDs even when `__DEV__` is true.
+   * Requires a native binary prebuilt with live `EXPO_PUBLIC_ADMOB_APP_ID_*`.
+   * Never set this on store / CI builds.
+   */
+  admobForceLive: process.env.EXPO_PUBLIC_ADMOB_FORCE_LIVE === '1',
+  /**
+   * Optional on-device toast when an AdMob banner fails to load.
+   * Also enabled automatically for `__DEV__` / force-live. Do not enable in store CI.
+   */
+  admobDebugToast: process.env.EXPO_PUBLIC_ADMOB_DEBUG_TOAST === '1',
   /** iOS banner unit — one ID for every slot. Android uses the per-slot `EXPO_PUBLIC_ADMOB_BANNER_*` secrets. */
   admobBannerUnitIos: process.env.EXPO_PUBLIC_ADMOB_BANNER_UNIT_IOS ?? '',
   admobBannerHomeTips: process.env.EXPO_PUBLIC_ADMOB_BANNER_HOME_TIPS ?? '',

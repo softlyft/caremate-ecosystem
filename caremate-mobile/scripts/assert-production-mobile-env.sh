@@ -31,6 +31,19 @@ reject_sample_admob() {
   fi
 }
 
+# App IDs use ~ ; banner units use /. Catch mix-ups before a store build ships.
+reject_bad_admob_app_id_shape() {
+  local name="$1"
+  local value="${!name:-}"
+  if [ -z "$value" ]; then
+    return
+  fi
+  if [[ "$value" != *"~"* ]] || [[ "$value" == *"/"* ]]; then
+    echo "Invalid AdMob App ID shape (expected ca-app-pub-…~…): $name"
+    missing=1
+  fi
+}
+
 if [ "${EXPO_PUBLIC_APP_ENV:-}" != "production" ]; then
   echo "EXPO_PUBLIC_APP_ENV must be 'production' (got '${EXPO_PUBLIC_APP_ENV:-}')."
   exit 1
@@ -44,6 +57,16 @@ require_nonempty EXPO_PUBLIC_COMMUNITY_PORTAL_URL
 
 reject_sample_admob EXPO_PUBLIC_ADMOB_APP_ID_ANDROID
 reject_sample_admob EXPO_PUBLIC_ADMOB_APP_ID_IOS
+reject_bad_admob_app_id_shape EXPO_PUBLIC_ADMOB_APP_ID_ANDROID
+reject_bad_admob_app_id_shape EXPO_PUBLIC_ADMOB_APP_ID_IOS
+if [ -n "${EXPO_PUBLIC_ADMOB_FORCE_LIVE:-}" ] && [ "${EXPO_PUBLIC_ADMOB_FORCE_LIVE}" != "0" ]; then
+  echo "Refusing EXPO_PUBLIC_ADMOB_FORCE_LIVE in a production store build."
+  missing=1
+fi
+if [ -n "${EXPO_PUBLIC_ADMOB_DEBUG_TOAST:-}" ] && [ "${EXPO_PUBLIC_ADMOB_DEBUG_TOAST}" != "0" ]; then
+  echo "Refusing EXPO_PUBLIC_ADMOB_DEBUG_TOAST in a production store build."
+  missing=1
+fi
 
 # One iOS unit for every slot; Android needs a live unit per slot (same ID may be reused).
 reject_sample_admob EXPO_PUBLIC_ADMOB_BANNER_UNIT_IOS

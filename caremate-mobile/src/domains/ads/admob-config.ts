@@ -20,16 +20,7 @@ const SLOT_ENV_KEYS: Record<AdSlotId, keyof typeof config> = {
   'period.footer': 'admobBannerPeriodFooter',
 };
 
-/**
- * Banner unit ID for a slot.
- * Metro (`__DEV__`) and non-production binaries (`main` TestFlight / sideload APK)
- * always use Google sample IDs. Live units are only used when `EXPO_PUBLIC_APP_ENV=production`.
- */
-export function getAdMobBannerUnitId(slotId: AdSlotId): string | null {
-  if (__DEV__ || !config.isProductionAppEnv) {
-    return ADMOB_TEST_BANNER_UNIT;
-  }
-
+function readLiveBannerUnitId(slotId: AdSlotId): string | null {
   if (Platform.OS === 'ios') {
     const iosUnit = config.admobBannerUnitIos.trim();
     return iosUnit || null;
@@ -41,4 +32,36 @@ export function getAdMobBannerUnitId(slotId: AdSlotId): string | null {
     return value.trim();
   }
   return null;
+}
+
+/**
+ * Banner unit ID for a slot.
+ * Metro (`__DEV__`) and non-production binaries (`main` TestFlight / sideload APK)
+ * always use Google sample IDs unless `EXPO_PUBLIC_ADMOB_FORCE_LIVE=1` is set for
+ * local isolation (native App ID must also be live via production prebuild).
+ * Live units are used when `EXPO_PUBLIC_APP_ENV=production` outside `__DEV__`.
+ */
+export function getAdMobBannerUnitId(slotId: AdSlotId): string | null {
+  const forceLive = config.admobForceLive;
+  const useLiveUnits = forceLive || (!__DEV__ && config.isProductionAppEnv);
+
+  if (!useLiveUnits) {
+    return ADMOB_TEST_BANNER_UNIT;
+  }
+
+  return readLiveBannerUnitId(slotId);
+}
+
+/** True when local force-live isolation is enabled. */
+export function isAdMobForceLive(): boolean {
+  return config.admobForceLive;
+}
+
+/** Short unit suffix for on-device debug captions (never log full secrets in prod UI). */
+export function formatAdMobUnitDebugLabel(unitId: string): string {
+  const trimmed = unitId.trim();
+  if (!trimmed) return '(empty)';
+  const parts = trimmed.split('/');
+  const tail = parts[parts.length - 1] || trimmed;
+  return tail.length > 18 ? `…${tail.slice(-14)}` : tail;
 }

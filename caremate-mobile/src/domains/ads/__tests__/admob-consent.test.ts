@@ -14,6 +14,7 @@ import { getAdMobBannerUnitId, ADMOB_TEST_BANNER_UNIT } from '@/domains/ads/admo
 jest.mock('@/constants/env', () => ({
   config: {
     isProductionAppEnv: false,
+    admobForceLive: false,
     admobBannerUnitIos: 'ca-app-pub-prod/ios-banner',
     admobBannerHomeTips: '  ca-app-pub-prod/home-tips  ',
     admobBannerHomeFeed: '',
@@ -47,11 +48,16 @@ jest.mock('react-native-google-mobile-ads', () => ({
 
 describe('admob config', () => {
   const originalDev = (globalThis as { __DEV__?: boolean }).__DEV__;
-  const mockedConfig = config as { isProductionAppEnv: boolean; admobBannerUnitIos: string };
+  const mockedConfig = config as {
+    isProductionAppEnv: boolean;
+    admobForceLive: boolean;
+    admobBannerUnitIos: string;
+  };
 
   afterEach(() => {
     (globalThis as { __DEV__?: boolean }).__DEV__ = originalDev;
     mockedConfig.isProductionAppEnv = false;
+    mockedConfig.admobForceLive = false;
     (Platform as { OS: string }).OS = 'ios';
   });
 
@@ -59,6 +65,14 @@ describe('admob config', () => {
     (globalThis as { __DEV__?: boolean }).__DEV__ = true;
     mockedConfig.isProductionAppEnv = true;
     expect(getAdMobBannerUnitId('home.tips')).toBe(ADMOB_TEST_BANNER_UNIT);
+  });
+
+  it('uses live banner units in Metro when force-live is on', () => {
+    (globalThis as { __DEV__?: boolean }).__DEV__ = true;
+    mockedConfig.isProductionAppEnv = false;
+    mockedConfig.admobForceLive = true;
+    (Platform as { OS: string }).OS = 'ios';
+    expect(getAdMobBannerUnitId('home.tips')).toBe('ca-app-pub-prod/ios-banner');
   });
 
   it('uses Google test banner units on main / TestFlight (non-production app env)', () => {
