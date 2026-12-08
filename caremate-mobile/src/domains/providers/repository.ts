@@ -52,6 +52,25 @@ function mapProvider(row: typeof providers.$inferSelect): Provider {
   };
 }
 
+function attributesRecord(value: unknown): Record<string, unknown> {
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    return { ...(value as Record<string, unknown>) };
+  }
+  if (typeof value === 'string') {
+    return parseJson(value, {});
+  }
+  return {};
+}
+
+function organizationIdFromRemote(row: RemoteProviderRow): string | null {
+  if (typeof row.organization_id === 'string' && row.organization_id.trim()) {
+    return row.organization_id;
+  }
+  const attributes = attributesRecord(row.attributes);
+  const raw = attributes.organization_id ?? attributes.organizationId;
+  return typeof raw === 'string' && raw.trim() ? raw : null;
+}
+
 function filterLocalRows(
   rows: (typeof providers.$inferSelect)[],
   filters?: {
@@ -134,11 +153,11 @@ class ProviderRepository extends BaseRepository {
         });
 
         if (!error && Array.isArray(data)) {
-          await this.cacheRemoteProviders(data as RemoteProviderRow[]);
+          const rows = data as RemoteProviderRow[];
+          await this.stampClaimVerification(rows);
+          await this.cacheRemoteProviders(rows);
           const favoriteIds = await this.localFavoriteIds();
-          const mapped = (data as RemoteProviderRow[]).map((row) =>
-            this.mapRemoteRow(row, favoriteIds.has(row.id)),
-          );
+          const mapped = rows.map((row) => this.mapRemoteRow(row, favoriteIds.has(row.id)));
           return { providers: mapped, source: 'remote' };
         }
       } catch {
@@ -180,11 +199,11 @@ class ProviderRepository extends BaseRepository {
         });
 
         if (!error && Array.isArray(data)) {
-          await this.cacheRemoteProviders(data as RemoteProviderRow[]);
+          const rows = data as RemoteProviderRow[];
+          await this.stampClaimVerification(rows);
+          await this.cacheRemoteProviders(rows);
           const favoriteIds = await this.localFavoriteIds();
-          const mapped = (data as RemoteProviderRow[]).map((row) =>
-            this.mapRemoteRow(row, favoriteIds.has(row.id)),
-          );
+          const mapped = rows.map((row) => this.mapRemoteRow(row, favoriteIds.has(row.id)));
           return { providers: mapped, source: 'remote' };
         }
       } catch {
@@ -228,9 +247,11 @@ class ProviderRepository extends BaseRepository {
       return null;
     }
 
-    await this.cacheRemoteProviders([data as RemoteProviderRow]);
+    const remoteRow = data as RemoteProviderRow;
+    await this.stampClaimVerification([remoteRow]);
+    await this.cacheRemoteProviders([remoteRow]);
     const favoriteIds = await this.localFavoriteIds();
-    return this.mapRemoteRow(data as RemoteProviderRow, favoriteIds.has(id));
+    return this.mapRemoteRow(remoteRow, favoriteIds.has(id));
   }
 
   async toggleFavorite(id: string): Promise<Provider | null> {
@@ -387,7 +408,9 @@ class ProviderRepository extends BaseRepository {
         .is('deleted_at', null);
 
       if (remoteProviders?.length) {
-        await this.cacheRemoteProviders(remoteProviders as RemoteProviderRow[]);
+        const rows = remoteProviders as RemoteProviderRow[];
+        await this.stampClaimVerification(rows);
+        await this.cacheRemoteProviders(rows);
       }
     }
 
@@ -423,6 +446,44 @@ class ProviderRepository extends BaseRepository {
       .from(providers)
       .where(and(isNull(providers.deletedAt), eq(providers.isFavorite, true)));
     return new Set(rows.map((row) => row.id));
+  }
+
+  /**
+   * Claim verification is provider_profiles.verification_status = verified.
+   * Catalog attributes.verified is not that state, so overwrite both flags.
+   * A failed check stays unverified.
+   */
+  private async stampClaimVerification(rows: RemoteProviderRow[]): Promise<void> {
+    const orgIds = [
+      ...new Set(
+        rows.map((row) => organizationIdFromRemote(row)).filter((id): id is string => Boolean(id)),
+      ),
+    ];
+    const verified = new Set<string>();
+    await Promise.all(
+      orgIds.map(async (orgId) => {
+        try {
+          const { data, error } = await supabase.rpc('is_provider_org_verified', {
+            p_org_id: orgId,
+          });
+          if (!error && data === true) verified.add(orgId);
+        } catch {
+          // Leave this org unverified.
+        }
+      }),
+    );
+
+    for (const row of rows) {
+      const attributes = attributesRecord(row.attributes);
+      const orgId = organizationIdFromRemote(row);
+      const claimed = orgId != null && verified.has(orgId);
+      attributes.verified = claimed;
+      attributes.is_verified = claimed;
+      if (row.organization_id && !attributes.organization_id) {
+        attributes.organization_id = row.organization_id;
+      }
+      row.attributes = attributes;
+    }
   }
 
   private mapRemoteRow(row: RemoteProviderRow, isFavorite: boolean): Provider {

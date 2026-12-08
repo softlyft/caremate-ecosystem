@@ -649,9 +649,21 @@ export async function syncOrganizationContactEmail(
   await rebuildProjectionsForOrganization(organizationId);
 }
 
+export type ProviderOrganizationListItem = ProviderOrganization & {
+  /** Claim status from provider_profiles. Missing profile is pending. */
+  verificationStatus: 'pending' | 'verified' | 'suspended';
+};
+
+function verificationStatusFromProfile(
+  status: string | null | undefined,
+): ProviderOrganizationListItem['verificationStatus'] {
+  if (status === 'verified' || status === 'suspended') return status;
+  return 'pending';
+}
+
 export async function listProviderOrganizations(filters?: {
   search?: string;
-} & ListPaging): Promise<PaginatedResult<ProviderOrganization>> {
+} & ListPaging): Promise<PaginatedResult<ProviderOrganizationListItem>> {
   const supabase = await createClient();
   const page = parsePage(filters?.page);
   const pageSize = filters?.pageSize ?? DEFAULT_PAGE_SIZE;
@@ -670,7 +682,26 @@ export async function listProviderOrganizations(filters?: {
 
   const { data, error, count } = await query;
   if (error) throw error;
-  return paginatedResult((data ?? []) as ProviderOrganization[], count, page, pageSize);
+  const organizations = (data ?? []) as ProviderOrganization[];
+  const ids = organizations.map((org) => org.id);
+  const statusByOrgId = new Map<string, string>();
+
+  if (ids.length > 0) {
+    const { data: profiles, error: profileError } = await supabase
+      .from('provider_profiles')
+      .select('organization_id, verification_status')
+      .in('organization_id', ids);
+    if (profileError) throw profileError;
+    for (const profile of profiles ?? []) {
+      statusByOrgId.set(profile.organization_id, profile.verification_status);
+    }
+  }
+
+  const rows = organizations.map((organization) => ({
+    ...organization,
+    verificationStatus: verificationStatusFromProfile(statusByOrgId.get(organization.id)),
+  }));
+  return paginatedResult(rows, count, page, pageSize);
 }
 
 export async function listProviderLocations(filters?: {
