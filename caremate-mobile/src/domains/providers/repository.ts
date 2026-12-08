@@ -456,9 +456,7 @@ class ProviderRepository extends BaseRepository {
   private async stampClaimVerification(rows: RemoteProviderRow[]): Promise<void> {
     const orgIds = [
       ...new Set(
-        rows
-          .map((row) => organizationIdFromRemote(row))
-          .filter((id): id is string => Boolean(id)),
+        rows.map((row) => organizationIdFromRemote(row)).filter((id): id is string => Boolean(id)),
       ),
     ];
     const verified = new Set<string>();
