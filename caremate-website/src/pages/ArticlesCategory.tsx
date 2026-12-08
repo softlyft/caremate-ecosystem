@@ -7,18 +7,28 @@ import {
   listArticlesByCategory,
   normalizeCategoryId,
 } from '@/lib/articles';
+import { usePublishedArticles } from '@/lib/use-published-articles';
 import { categorySeo } from '@/lib/seo';
 import styles from './Articles.module.css';
 
 export function ArticlesCategoryPage() {
   const { category = '' } = useParams();
+  const { articles: published, source } = usePublishedArticles();
   const categoryId = normalizeCategoryId(category);
   const meta = categoryId ? getCategoryMeta(categoryId) : undefined;
-  const articles = categoryId ? listArticlesByCategory(categoryId) : [];
+  const articles = categoryId ? listArticlesByCategory(categoryId, published) : [];
+
+  if (source === 'loading') {
+    return (
+      <main className={styles.page}>
+        <p className={styles.empty}>Loading articles…</p>
+      </main>
+    );
+  }
 
   // Legacy share links: `/articles/:articleId` → canonical `/articles/:category/:slug`
   if (!categoryId || !meta) {
-    const byId = getArticleById(category);
+    const byId = getArticleById(category, published);
     if (byId) {
       return <Navigate to={byId.href} replace />;
     }

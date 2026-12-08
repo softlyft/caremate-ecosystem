@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Writes public/robots.txt, public/llms.txt, and public/sitemap.xml
- * (includes Learn article URLs from caremate-admin-portal/data/learn.json).
+ * Writes public/robots.txt, public/llms.txt, and public/sitemap.xml.
+ * Article URLs come from published Supabase Learn rows when configured,
+ * otherwise caremate-admin-portal/data/learn.json.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -84,32 +85,74 @@ const staticPaths = [
   '/delete-account.html',
 ];
 
-const learn = JSON.parse(
-  readFileSync(join(root, '../caremate-admin-portal/data/learn.json'), 'utf8'),
-);
-
-const usedSlugs = new Set();
-const articlePaths = [];
-const categoryPaths = new Set();
-
-for (const [rawCategoryId, items] of Object.entries(learn)) {
-  if (!Array.isArray(items)) continue;
-  const categoryId = normalizeCategoryId(rawCategoryId);
-  if (!categoryId) continue;
-  categoryPaths.add(`/articles/${categoryId}`);
-
-  for (const item of items) {
-    let slug = slugify(item.title) || slugify(item.id);
-    const base = slug;
-    let n = 2;
-    while (usedSlugs.has(`${categoryId}/${slug}`)) {
-      slug = `${base}-${n}`;
-      n += 1;
-    }
-    usedSlugs.add(`${categoryId}/${slug}`);
-    articlePaths.push(`/articles/${categoryId}/${slug}`);
-  }
+function learnJsonEntries() {
+  return JSON.parse(readFileSync(join(root, '../caremate-admin-portal/data/learn.json'), 'utf8'));
 }
+
+async function publishedLearnEntries() {
+  const supabaseUrl = process.env.VITE_SUPABASE_URL?.trim();
+  const anonKey = process.env.VITE_SUPABASE_ANON_KEY?.trim();
+  if (!supabaseUrl || !anonKey) return null;
+
+  const query = new URLSearchParams({
+    select: 'id,title,category_id',
+    deleted_at: 'is.null',
+    published_at: 'not.is.null',
+    source_url: 'is.null',
+    order: 'title.asc',
+    limit: '1000',
+  });
+  const endpoint = `${supabaseUrl.replace(/\/$/, '')}/rest/v1/articles?${query}`;
+  const response = await fetch(endpoint, {
+    headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
+  });
+  if (!response.ok) {
+    console.warn(`Published articles unavailable (${response.status}); using learn.json`);
+    return null;
+  }
+  const rows = await response.json();
+  if (!Array.isArray(rows)) return null;
+
+  const grouped = {};
+  for (const row of rows) {
+    if (!row || typeof row.id !== 'string' || row.id.startsWith('currents-')) continue;
+    const categoryId = normalizeCategoryId(row.category_id);
+    if (!categoryId || typeof row.title !== 'string') continue;
+    grouped[categoryId] ??= [];
+    grouped[categoryId].push({ id: row.id, title: row.title });
+  }
+  return grouped;
+}
+
+function articlePathsFromLearn(learn) {
+  const usedSlugs = new Set();
+  const articlePaths = [];
+  const categoryPaths = new Set();
+
+  for (const [rawCategoryId, items] of Object.entries(learn)) {
+    if (!Array.isArray(items)) continue;
+    const categoryId = normalizeCategoryId(rawCategoryId);
+    if (!categoryId) continue;
+    categoryPaths.add(`/articles/${categoryId}`);
+
+    for (const item of items) {
+      let slug = slugify(item.title) || slugify(item.id);
+      const base = slug;
+      let n = 2;
+      while (usedSlugs.has(`${categoryId}/${slug}`)) {
+        slug = `${base}-${n}`;
+        n += 1;
+      }
+      usedSlugs.add(`${categoryId}/${slug}`);
+      articlePaths.push(`/articles/${categoryId}/${slug}`);
+    }
+  }
+
+  return { articlePaths, categoryPaths };
+}
+
+const learn = (await publishedLearnEntries()) ?? learnJsonEntries();
+const { articlePaths, categoryPaths } = articlePathsFromLearn(learn);
 
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
