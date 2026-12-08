@@ -45,7 +45,11 @@
     "childMeta": "出生日期 {{dob}} · {{gender}}",
     "create": "创建家庭",
     "setupFailed": "设置失败",
-    "setupFailedMessage": "无法保存家庭"
+    "setupFailedMessage": "无法保存家庭",
+    "savedTitle": "已保存孩子",
+    "savedOne": "{{name}} 已在家庭页面。",
+    "savedMany": "孩子们已在家庭页面。",
+    "savedEmpty": "家庭已设置完成。"
   },
   "requests": {
     "title": "连接请求",
@@ -73,6 +77,8 @@
   },
   "invite": "邀请配偶",
   "addChild": "添加孩子",
+  "addChildSavedTitle": "已保存孩子",
+  "addChildSavedMessage": "{{name}} 已加入家庭，无需再次添加。",
   "searchPlaceholder": "按患者 ID 或邮箱搜索",
   "loadFailed": {
     "title": "无法加载家庭",

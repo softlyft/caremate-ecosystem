@@ -187,6 +187,7 @@ export default function FamilyHubScreen() {
   const [inviteCopied, setInviteCopied] = useState(false);
 
   const [childName, setChildName] = useState('');
+  const [savedChildName, setSavedChildName] = useState<string | null>(null);
   const [childDob, setChildDob] = useState('');
   const [childDobMonthRef, setChildDobMonthRef] = useState(initialAddChildDobMonth);
   const [childGender, setChildGender] = useState<FamilyMemberGender>('prefer_not_to_say');
@@ -419,6 +420,7 @@ export default function FamilyHubScreen() {
         gender: childGender,
       });
       trackFamilyMemberAdded();
+      setSavedChildName(validated.fullName);
       setChildName('');
       setChildDob('');
       setChildDobMonthRef(initialAddChildDobMonth());
@@ -787,7 +789,25 @@ export default function FamilyHubScreen() {
                   </AppText>
                 ) : null}
 
-                {!canAddAnotherChild ? (
+                {savedChildName ? (
+                  <>
+                    <AppText variant="body" style={styles.memberName}>
+                      {t('family.addChildSavedTitle')}
+                    </AppText>
+                    <AppText variant="caption" style={styles.muted}>
+                      {t('family.addChildSavedMessage', { name: savedChildName })}
+                    </AppText>
+                    <Button
+                      style={[styles.primaryCta, shadow.soft]}
+                      onPress={() => setSavedChildName(null)}
+                      variant="plain"
+                    >
+                      <AppText variant="button" style={styles.primaryCtaLabel}>
+                        {t('common.done')}
+                      </AppText>
+                    </Button>
+                  </>
+                ) : !canAddAnotherChild ? (
                   <UpgradePrompt
                     title={
                       tier === 'family' && !isHouseholdOwner

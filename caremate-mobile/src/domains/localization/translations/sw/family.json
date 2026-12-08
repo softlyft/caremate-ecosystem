@@ -45,7 +45,11 @@
     "childMeta": "Tarehe ya kuzaliwa {{dob}} · {{gender}}",
     "create": "Unda familia",
     "setupFailed": "Usanidi umeshindwa",
-    "setupFailedMessage": "Imeshindwa kuhifadhi familia"
+    "setupFailedMessage": "Imeshindwa kuhifadhi familia",
+    "savedTitle": "Mtoto amehifadhiwa",
+    "savedOne": "{{name}} yuko kwenye ukurasa wa familia.",
+    "savedMany": "Watoto wako wako kwenye ukurasa wa familia.",
+    "savedEmpty": "Familia yako iko tayari."
   },
   "requests": {
     "title": "Maombi ya muunganisho",
@@ -73,6 +77,8 @@
   },
   "invite": "Alika mwenzi",
   "addChild": "Ongeza mtoto",
+  "addChildSavedTitle": "Mtoto amehifadhiwa",
+  "addChildSavedMessage": "{{name}} yuko katika familia yako. Huhitaji kumwongeza tena.",
   "searchPlaceholder": "Tafuta kwa Kitambulisho cha Mgonjwa au barua pepe",
   "loadFailed": {
     "title": "Imeshindwa kupakia familia",

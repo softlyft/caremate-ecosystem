@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { router, useNavigation } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { alert } from '@/components/ui/AppDialogHost';
@@ -21,6 +21,7 @@ import { layoutSpacing, palette, radius, spacing } from '@/theme';
 export default function FamilyReviewScreen() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const navigation = useNavigation();
   const userId = useCurrentUserId();
   const queryClient = useQueryClient();
   const tier = usePremiumTier();
@@ -28,8 +29,26 @@ export default function FamilyReviewScreen() {
   const childCount = useFamilySetupStore((s) => s.childCount);
   const reset = useFamilySetupStore((s) => s.reset);
   const [saving, setSaving] = useState(false);
+  const [savedNames, setSavedNames] = useState<string[] | null>(null);
+  const leavingRef = useRef(false);
 
   const draftChildren = children.slice(0, childCount);
+
+  function exitToFamily() {
+    if (leavingRef.current) return;
+    leavingRef.current = true;
+    router.dismissTo('/(app)/family');
+  }
+
+  useEffect(() => {
+    if (!savedNames) return;
+    return navigation.addListener('beforeRemove', (event) => {
+      if (leavingRef.current) return;
+      if (event.data.action.type !== 'GO_BACK') return;
+      event.preventDefault();
+      exitToFamily();
+    });
+  }, [navigation, savedNames]);
 
   async function saveFamily() {
     if (draftChildren.length > maxChildrenForTier(tier)) {
@@ -45,6 +64,7 @@ export default function FamilyReviewScreen() {
     setSaving(true);
     try {
       const profile = await profileRepository.findByUserId(userId);
+      const names = draftChildren.map((child) => child.fullName);
       await familyRepository.createHouseholdWithChildren({
         userId,
         selfFullName:
@@ -57,9 +77,7 @@ export default function FamilyReviewScreen() {
       reset();
       await queryClient.invalidateQueries({ queryKey: QUERY_KEYS.familyHousehold });
       await queryClient.invalidateQueries({ queryKey: QUERY_KEYS.familyMembers });
-      // Pop Setup → Kids → Child → Review so Back from Family returns to Me,
-      // not into the finished wizard (replace alone left those routes stacked).
-      router.dismissTo('/(app)/family');
+      setSavedNames(names);
     } catch (error) {
       const message =
         error instanceof Error ? error.message : t('family.review.setupFailedMessage');
@@ -69,44 +87,70 @@ export default function FamilyReviewScreen() {
     }
   }
 
+  const savedMessage =
+    savedNames == null
+      ? ''
+      : savedNames.length === 0
+        ? t('family.review.savedEmpty')
+        : savedNames.length === 1
+          ? t('family.review.savedOne', { name: savedNames[0] })
+          : t('family.review.savedMany');
+
   return (
     <Screen padded={false} tone="background">
       <ScrollView
         style={styles.flex}
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.xl }]}
       >
-        <AppText variant="sectionTitle">{t('family.review.heading')}</AppText>
-        <AppText variant="subtitle">{t('family.review.subtitle')}</AppText>
+        {savedNames ? (
+          <>
+            <AppText variant="sectionTitle">{t('family.review.savedTitle')}</AppText>
+            <AppText variant="subtitle">{savedMessage}</AppText>
+            <View style={styles.card}>
+              <FormActions style={styles.actions}>
+                <Button label={t('common.done')} onPress={exitToFamily} />
+              </FormActions>
+            </View>
+          </>
+        ) : (
+          <>
+            <AppText variant="sectionTitle">{t('family.review.heading')}</AppText>
+            <AppText variant="subtitle">{t('family.review.subtitle')}</AppText>
 
-        <View style={styles.card}>
-          {draftChildren.length === 0 ? (
-            <AppText variant="body">{t('family.review.empty')}</AppText>
-          ) : (
-            draftChildren.map((child, index) => (
-              <DetailRow
-                key={`${child.fullName}-${index}`}
-                label={`${index + 1}. ${child.fullName}`}
-              >
-                <AppText variant="caption" style={styles.muted}>
-                  {t('family.review.childMeta', { dob: child.dateOfBirth, gender: child.gender })}
-                </AppText>
-              </DetailRow>
-            ))
-          )}
-          <FormActions style={styles.actions}>
-            <Button
-              label={saving ? t('common.saving') : t('family.review.create')}
-              disabled={saving}
-              onPress={saveFamily}
-            />
-            <Button
-              label={t('family.review.back')}
-              variant="secondary"
-              disabled={saving}
-              onPress={() => router.back()}
-            />
-          </FormActions>
-        </View>
+            <View style={styles.card}>
+              {draftChildren.length === 0 ? (
+                <AppText variant="body">{t('family.review.empty')}</AppText>
+              ) : (
+                draftChildren.map((child, index) => (
+                  <DetailRow
+                    key={`${child.fullName}-${index}`}
+                    label={`${index + 1}. ${child.fullName}`}
+                  >
+                    <AppText variant="caption" style={styles.muted}>
+                      {t('family.review.childMeta', {
+                        dob: child.dateOfBirth,
+                        gender: child.gender,
+                      })}
+                    </AppText>
+                  </DetailRow>
+                ))
+              )}
+              <FormActions style={styles.actions}>
+                <Button
+                  label={saving ? t('common.saving') : t('family.review.create')}
+                  disabled={saving}
+                  onPress={saveFamily}
+                />
+                <Button
+                  label={t('family.review.back')}
+                  variant="secondary"
+                  disabled={saving}
+                  onPress={() => router.back()}
+                />
+              </FormActions>
+            </View>
+          </>
+        )}
       </ScrollView>
     </Screen>
   );

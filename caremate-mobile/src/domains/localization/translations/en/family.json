@@ -121,7 +121,11 @@
     "create": "Create family",
     "back": "Back",
     "setupFailed": "Setup failed",
-    "setupFailedMessage": "Could not save family"
+    "setupFailedMessage": "Could not save family",
+    "savedTitle": "Child saved",
+    "savedOne": "{{name}} is on your family page.",
+    "savedMany": "Your children are on your family page.",
+    "savedEmpty": "Your family is set up."
   },
   "requests": {
     "title": "Connection requests",
@@ -150,6 +154,8 @@
   },
   "invite": "Invite member",
   "addChild": "Add child",
+  "addChildSavedTitle": "Child saved",
+  "addChildSavedMessage": "{{name}} is in your family. You don't need to add them again.",
   "editChild": "Edit",
   "editChildTitle": "Edit child",
   "editChildLoading": "Loading child…",

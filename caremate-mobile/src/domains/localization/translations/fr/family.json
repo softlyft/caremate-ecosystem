@@ -45,7 +45,11 @@
     "childMeta": "DN {{dob}} · {{gender}}",
     "create": "Créer une famille",
     "setupFailed": "Échec de la configuration",
-    "setupFailedMessage": "Impossible d'enregistrer la famille"
+    "setupFailedMessage": "Impossible d'enregistrer la famille",
+    "savedTitle": "Enfant enregistré",
+    "savedOne": "{{name}} est sur votre page Famille.",
+    "savedMany": "Vos enfants sont sur votre page Famille.",
+    "savedEmpty": "Votre famille est configurée."
   },
   "requests": {
     "title": "Demandes de connexion",
@@ -73,6 +77,8 @@
   },
   "invite": "Inviter le conjoint",
   "addChild": "Ajouter un enfant",
+  "addChildSavedTitle": "Enfant enregistré",
+  "addChildSavedMessage": "{{name}} est dans votre famille. Vous n'avez pas à l'ajouter de nouveau.",
   "searchPlaceholder": "Rechercher par ID patient ou e-mail",
   "loadFailed": {
     "title": "Impossible de charger la famille",

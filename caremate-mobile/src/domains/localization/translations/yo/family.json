@@ -45,7 +45,11 @@
     "childMeta": "Ọjọ ibi {{dob}} · {{gender}}",
     "create": "Ṣẹda ebi",
     "setupFailed": "Eto kuna",
-    "setupFailedMessage": "Ko le fi ebi pamọ"
+    "setupFailedMessage": "Ko le fi ebi pamọ",
+    "savedTitle": "Ti fi ọmọ pamọ",
+    "savedOne": "{{name}} wà lórí ojúewé ẹbí.",
+    "savedMany": "Àwọn ọmọ rẹ wà lórí ojúewé ẹbí.",
+    "savedEmpty": "A ti ṣètò ẹbí rẹ."
   },
   "requests": {
     "title": "Àwọn ìbéèrè àsopọ̀",
@@ -73,6 +77,8 @@
   },
   "invite": "Pe ọkọ/aya",
   "addChild": "Ṣàfikún ọmọ",
+  "addChildSavedTitle": "Ti fi ọmọ pamọ",
+  "addChildSavedMessage": "{{name}} wà nínú ẹbí rẹ. O kò nílò láti fi wọn kún un lẹ́ẹ̀kan sí i.",
   "searchPlaceholder": "Wá nípasẹ̀ ID Aláìsàn tàbí ímeèlì",
   "loadFailed": {
     "title": "Ko le koju ebi",
