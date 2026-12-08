@@ -27,6 +27,7 @@ import { StyleSheet, View } from 'react-native';
 import { LinearGradientFill } from '@/components/motion/LinearGradientFill';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/form-controls';
+import { useTranslation } from '@/domains/localization';
 import { formatProviderType, type ProviderType } from '@/domains/providers/types';
 import type { Provider } from '@/types';
 import { palette, radius, shadow } from '@/theme';
@@ -171,6 +172,7 @@ type NearbyProviderCardProps = {
 };
 
 export function NearbyProviderCard({ provider, onPress }: NearbyProviderCardProps) {
+  const { t } = useTranslation();
   const theme = getProviderTypeTheme(provider.type);
   const Icon = theme.icon;
   const rating = readRating(provider);
@@ -233,7 +235,7 @@ export function NearbyProviderCard({ provider, onPress }: NearbyProviderCardProp
               <View style={styles.verifiedPill}>
                 <BadgeCheck color={palette.primary} size={13} />
                 <AppText variant="caption" color="brand">
-                  Verified
+                  {t('nearby.detail.verified')}
                 </AppText>
               </View>
             ) : null}

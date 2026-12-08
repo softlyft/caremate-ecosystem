@@ -90,7 +90,7 @@ export default function ProviderDetailScreen() {
   const orgVerifiedQuery = useQuery({
     queryKey: [...QUERY_KEYS.providerConnections, 'verified', organizationId],
     queryFn: () => providerConnectionService.isOrganizationVerified(organizationId!),
-    enabled: Boolean(organizationId) && !isGuest,
+    enabled: Boolean(organizationId),
   });
 
   const connectionQuery = useQuery({
@@ -303,7 +303,7 @@ export default function ProviderDetailScreen() {
                     </AppText>
                   </View>
                 ) : null}
-                {catalogVerified ? (
+                {catalogVerified || orgVerified ? (
                   <View style={[styles.metaPill, { backgroundColor: palette.primaryLight }]}>
                     <BadgeCheck color={palette.primary} size={13} />
                     <AppText

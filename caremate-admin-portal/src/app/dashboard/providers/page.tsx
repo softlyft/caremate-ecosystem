@@ -3,6 +3,7 @@ import {
   listProviderLocations,
   listProviderOrganizations,
   listProviders,
+  type ProviderOrganizationListItem,
 } from '@/domains/providers/repository';
 import { getPortalSession } from '@/lib/auth';
 import { canEditCatalog } from '@/constants/roles';
@@ -30,7 +31,6 @@ import type {
   Provider,
   ProviderHealthcareService,
   ProviderLocation,
-  ProviderOrganization,
 } from '@/types/database';
 
 const VIEWS = [
@@ -71,7 +71,7 @@ export default async function ProvidersPage({
   const view: ViewId = isView(viewParam) ? viewParam : 'organizations';
   const page = parsePage(pageParam);
 
-  let organizations: PaginatedResult<ProviderOrganization> = emptyPage(page);
+  let organizations: PaginatedResult<ProviderOrganizationListItem> = emptyPage(page);
   let locations: PaginatedResult<ProviderLocation> = emptyPage(page);
   let services: PaginatedResult<ProviderHealthcareService> = emptyPage(page);
   let providers: PaginatedResult<Provider> = emptyPage(page);
@@ -156,6 +156,7 @@ export default async function ProvidersPage({
                   <TableHead>Organization ID</TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>Active</TableHead>
+                  <TableHead>Verified</TableHead>
                   <TableHead>Source</TableHead>
                   <TableHead className="w-24">FHIR</TableHead>
                 </TableRow>
@@ -163,7 +164,7 @@ export default async function ProvidersPage({
               <TableBody>
                 {organizations.rows.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-muted">
+                    <TableCell colSpan={6} className="text-muted">
                       No organizations yet. Create one or upload an Organization workbook.
                     </TableCell>
                   </TableRow>
@@ -185,6 +186,23 @@ export default async function ProvidersPage({
                         </TextLink>
                       </TableCell>
                       <TableCell>{org.active ? 'Yes' : 'No'}</TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            org.verificationStatus === 'verified'
+                              ? 'success'
+                              : org.verificationStatus === 'suspended'
+                                ? 'danger'
+                                : 'warning'
+                          }
+                        >
+                          {org.verificationStatus === 'verified'
+                            ? 'Verified'
+                            : org.verificationStatus === 'suspended'
+                              ? 'Suspended'
+                              : 'Pending'}
+                        </Badge>
+                      </TableCell>
                       <TableCell className="text-muted">{org.source ?? '—'}</TableCell>
                       <TableCell>
                         <TextLink href={`/dashboard/providers/organizations/${org.id}?fhir=1`}>
