@@ -51,15 +51,22 @@ as $$
     p.latitude,
     p.longitude,
     null::double precision as distance_km,
-    case
-      when exists (
+    coalesce(p.attributes, '{}'::jsonb) || jsonb_build_object(
+      'verified',
+      exists (
         select 1
         from public.provider_profiles pp
         where pp.organization_id = p.organization_id
           and pp.verification_status = 'verified'
-      ) then coalesce(p.attributes, '{}'::jsonb) || jsonb_build_object('verified', true)
-      else p.attributes
-    end as attributes,
+      ),
+      'is_verified',
+      exists (
+        select 1
+        from public.provider_profiles pp
+        where pp.organization_id = p.organization_id
+          and pp.verification_status = 'verified'
+      )
+    ) as attributes,
     p.organization_id,
     p.location_id,
     p.healthcare_service_ids,
@@ -91,7 +98,7 @@ as $$
 $$;
 
 comment on function public.search_providers_by_name is
-  'Live CareMate catalog name/address search (no geo). Sets attributes.verified when the org has claimed and is verified.';
+  'Live CareMate catalog name/address search (no geo). Overwrites attributes.verified from claim status; a catalog flag alone is not verified.';
 
 create or replace function public.nearby_providers(
   p_lat double precision,
@@ -162,15 +169,22 @@ as $$
           )
         )
       ) as distance_km,
-      case
-        when exists (
+      coalesce(p.attributes, '{}'::jsonb) || jsonb_build_object(
+        'verified',
+        exists (
           select 1
           from public.provider_profiles pp
           where pp.organization_id = p.organization_id
             and pp.verification_status = 'verified'
-        ) then coalesce(p.attributes, '{}'::jsonb) || jsonb_build_object('verified', true)
-        else p.attributes
-      end as attributes,
+        ),
+        'is_verified',
+        exists (
+          select 1
+          from public.provider_profiles pp
+          where pp.organization_id = p.organization_id
+            and pp.verification_status = 'verified'
+        )
+      ) as attributes,
       p.organization_id,
       p.location_id,
       p.healthcare_service_ids,
@@ -204,7 +218,7 @@ as $$
 $$;
 
 comment on function public.nearby_providers is
-  'Geo-page Nearby pins for mobile. Sets attributes.verified when the org has claimed and is verified.';
+  'Geo-page Nearby pins for mobile. Overwrites attributes.verified from claim status; a catalog flag alone is not verified.';
 
 -- Detail screens can ask the same question without a search round-trip.
 grant execute on function public.is_provider_org_verified(uuid) to anon;

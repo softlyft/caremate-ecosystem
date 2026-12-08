@@ -54,11 +54,6 @@ function readRating(provider: Provider): number | null {
   return null;
 }
 
-function isCatalogVerified(provider: Provider): boolean {
-  const raw = provider.attributes.verified ?? provider.attributes.is_verified;
-  return raw === true || raw === 'true' || raw === 1;
-}
-
 export default function ProviderDetailScreen() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -219,7 +214,6 @@ export default function ProviderDetailScreen() {
 
   const detail = provider;
   const rating = readRating(detail);
-  const catalogVerified = isCatalogVerified(detail);
   const orgVerified = orgVerifiedQuery.data === true;
   const connection = connectionQuery.data;
   const showConnectCard =
@@ -303,7 +297,7 @@ export default function ProviderDetailScreen() {
                     </AppText>
                   </View>
                 ) : null}
-                {catalogVerified || orgVerified ? (
+                {orgVerified ? (
                   <View style={[styles.metaPill, { backgroundColor: palette.primaryLight }]}>
                     <BadgeCheck color={palette.primary} size={13} />
                     <AppText
