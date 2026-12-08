@@ -45,7 +45,11 @@
     "childMeta": "FN {{dob}} · {{gender}}",
     "create": "Crear familia",
     "setupFailed": "Error en la configuración",
-    "setupFailedMessage": "No se pudo guardar la familia"
+    "setupFailedMessage": "No se pudo guardar la familia",
+    "savedTitle": "Hijo guardado",
+    "savedOne": "{{name}} está en tu página de familia.",
+    "savedMany": "Tus hijos están en tu página de familia.",
+    "savedEmpty": "Tu familia está lista."
   },
   "requests": {
     "title": "Solicitudes de conexión",
@@ -73,6 +77,8 @@
   },
   "invite": "Invitar pareja",
   "addChild": "Añadir hijo",
+  "addChildSavedTitle": "Hijo guardado",
+  "addChildSavedMessage": "{{name}} está en tu familia. No hace falta volver a añadirlo.",
   "searchPlaceholder": "Buscar por ID de paciente o correo",
   "loadFailed": {
     "title": "No se pudo cargar la familia",

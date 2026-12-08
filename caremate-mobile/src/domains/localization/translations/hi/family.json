@@ -45,7 +45,11 @@
     "childMeta": "जन्म तिथि {{dob}} · {{gender}}",
     "create": "परिवार बनाएँ",
     "setupFailed": "सेटअप विफल",
-    "setupFailedMessage": "परिवार सहेज नहीं सके"
+    "setupFailedMessage": "परिवार सहेज नहीं सके",
+    "savedTitle": "बच्चा सहेजा गया",
+    "savedOne": "{{name}} आपके परिवार पेज पर है।",
+    "savedMany": "आपके बच्चे परिवार पेज पर हैं।",
+    "savedEmpty": "आपका परिवार तैयार है।"
   },
   "requests": {
     "title": "कनेक्शन अनुरोध",
@@ -73,6 +77,8 @@
   },
   "invite": "जीवनसाथी को आमंत्रित करें",
   "addChild": "बच्चा जोड़ें",
+  "addChildSavedTitle": "बच्चा सहेजा गया",
+  "addChildSavedMessage": "{{name}} आपके परिवार में है। उन्हें दोबारा जोड़ने की ज़रूरत नहीं है।",
   "searchPlaceholder": "रोगी ID या ईमेल से खोजें",
   "loadFailed": {
     "title": "परिवार लोड नहीं हो सका",

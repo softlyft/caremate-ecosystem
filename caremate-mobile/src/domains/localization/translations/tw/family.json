@@ -45,7 +45,11 @@
     "childMeta": "Da a wɔwoo {{dob}} · {{gender}}",
     "create": "Bɔ family",
     "setupFailed": "Setup no antumi",
-    "setupFailedMessage": "Antumi family no save"
+    "setupFailedMessage": "Antumi family no save",
+    "savedTitle": "Abofra no asie",
+    "savedOne": "{{name}} wɔ wo fie krataafa no so.",
+    "savedMany": "Wo mma wɔ wo fie krataafa no so.",
+    "savedEmpty": "Wo fie asiesie."
   },
   "requests": {
     "title": "Nkitahodie nsɛm",
@@ -73,6 +77,8 @@
   },
   "invite": "Frɛ ɔwarefo",
   "addChild": "Fa aba ka ho",
+  "addChildSavedTitle": "Abofra no asie",
+  "addChildSavedMessage": "{{name}} wɔ wo fie. Ɛnsɛ sɛ wode wɔn ka ho bio.",
   "searchPlaceholder": "Hwehwɛ wɔ Oyarefo ID anaa email so",
   "loadFailed": {
     "title": "Antumi family no load",

@@ -45,7 +45,11 @@
     "childMeta": "Ụbọchị ọmụmụ {{dob}} · {{gender}}",
     "create": "Mepụta ezinụlọ",
     "setupFailed": "Nhazi dara",
-    "setupFailedMessage": "Enweghị ike ichekwaa ezinụlọ"
+    "setupFailedMessage": "Enweghị ike ichekwaa ezinụlọ",
+    "savedTitle": "Echekwara nwa",
+    "savedOne": "{{name}} nọ na ibe ezinụlọ.",
+    "savedMany": "Ụmụaka gị nọ na ibe ezinụlọ.",
+    "savedEmpty": "Ezinụlọ gị adịla njikere."
   },
   "requests": {
     "title": "Arịrịọ njikọ",
@@ -73,6 +77,8 @@
   },
   "invite": "Kpọọ di/nwunye",
   "addChild": "Tinye nwa",
+  "addChildSavedTitle": "Echekwara nwa",
+  "addChildSavedMessage": "{{name}} nọ n'ezinụlọ gị. Ị gaghị etinye ha ọzọ.",
   "searchPlaceholder": "Chọọ site na ID Onye Ọrịa ma ọ bụ email",
   "loadFailed": {
     "title": "Enweghị ike ibunye ezinụlọ",

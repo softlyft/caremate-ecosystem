@@ -45,7 +45,11 @@
     "childMeta": "Ranar haihuwa {{dob}} · {{gender}}",
     "create": "Ƙirƙiri iyali",
     "setupFailed": "Saiti ya gaza",
-    "setupFailedMessage": "Ba a iya ajiye iyali ba"
+    "setupFailedMessage": "Ba a iya ajiye iyali ba",
+    "savedTitle": "An ajiye yaro",
+    "savedOne": "{{name}} yana shafin iyali.",
+    "savedMany": "Yaran ku suna shafin iyali.",
+    "savedEmpty": "An saita iyali."
   },
   "requests": {
     "title": "Buƙatun haɗin gwiwa",
@@ -73,6 +77,8 @@
   },
   "invite": "Gayyaci ma'aurata",
   "addChild": "Ƙara yaro",
+  "addChildSavedTitle": "An ajiye yaro",
+  "addChildSavedMessage": "{{name}} yana cikin iyali. Ba ka sake ƙara shi ba.",
   "searchPlaceholder": "Nemo ta ID ɗin majinyaci ko imel",
   "loadFailed": {
     "title": "Ba a iya loda iyali ba",
