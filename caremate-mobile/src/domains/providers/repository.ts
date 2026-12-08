@@ -247,11 +247,11 @@ class ProviderRepository extends BaseRepository {
       return null;
     }
 
-    const row = data as RemoteProviderRow;
-    await this.stampClaimVerification([row]);
-    await this.cacheRemoteProviders([row]);
+    const remoteRow = data as RemoteProviderRow;
+    await this.stampClaimVerification([remoteRow]);
+    await this.cacheRemoteProviders([remoteRow]);
     const favoriteIds = await this.localFavoriteIds();
-    return this.mapRemoteRow(row, favoriteIds.has(id));
+    return this.mapRemoteRow(remoteRow, favoriteIds.has(id));
   }
 
   async toggleFavorite(id: string): Promise<Provider | null> {
