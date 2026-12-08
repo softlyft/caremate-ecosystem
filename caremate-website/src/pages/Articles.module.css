@@ -222,6 +222,13 @@
   text-underline-offset: 3px;
 }
 
+.heroImage {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
 .empty {
   margin: var(--space-md) 0 0;
   color: var(--cm-text-secondary);
