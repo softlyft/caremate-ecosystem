@@ -48,7 +48,11 @@ export default function ProviderEhrScreen() {
       const config = configQuery.data;
       if (!config) return null;
       const session = await readSmartSession(organizationId);
-      if (!session || session.clientId !== config.clientId || session.fhirBase !== config.fhirBaseUrl) {
+      if (
+        !session ||
+        session.clientId !== config.clientId ||
+        session.fhirBase !== config.fhirBaseUrl
+      ) {
         return null;
       }
       return readSmartChart(organizationId, session);

@@ -14,7 +14,9 @@ function baseKey(organizationId: string): string {
   return `smart.${organizationId}`;
 }
 
-export async function readSmartSession(organizationId: string): Promise<SmartPatientSession | null> {
+export async function readSmartSession(
+  organizationId: string,
+): Promise<SmartPatientSession | null> {
   const countRaw = await authStorage.getItem(`${baseKey(organizationId)}.n`);
   const count = Number(countRaw);
   if (!countRaw || !Number.isInteger(count) || count < 1) return null;

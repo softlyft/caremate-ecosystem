@@ -67,7 +67,11 @@ function shouldRewriteBody(contentType) {
 
 function listen(route, host) {
   const server = http.createServer((request, response) => {
-    const headers = { ...request.headers, host: `127.0.0.1:${route.target}`, 'accept-encoding': 'identity' };
+    const headers = {
+      ...request.headers,
+      host: `127.0.0.1:${route.target}`,
+      'accept-encoding': 'identity',
+    };
     const upstream = http.request(
       {
         hostname: '127.0.0.1',
@@ -82,7 +86,9 @@ function listen(route, host) {
         incoming.on('end', () => {
           const source = Buffer.concat(chunks);
           const type = String(incoming.headers['content-type'] ?? '');
-          const body = shouldRewriteBody(type) ? Buffer.from(rewriteBody(source.toString('utf8'), host)) : source;
+          const body = shouldRewriteBody(type)
+            ? Buffer.from(rewriteBody(source.toString('utf8'), host))
+            : source;
           const headersOut = { ...incoming.headers };
           delete headersOut['content-length'];
           delete headersOut['content-encoding'];

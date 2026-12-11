@@ -493,9 +493,7 @@ export default function ProviderDetailScreen() {
                   {smartClientQuery.data ? (
                     <Button
                       style={[styles.primaryCta, { backgroundColor: theme.accent }, shadow.soft]}
-                      onPress={() =>
-                        router.push(`/(app)/providers/ehr/${organizationId}` as Href)
-                      }
+                      onPress={() => router.push(`/(app)/providers/ehr/${organizationId}` as Href)}
                       variant="plain"
                     >
                       <AppText variant="button" style={styles.primaryCtaLabel}>

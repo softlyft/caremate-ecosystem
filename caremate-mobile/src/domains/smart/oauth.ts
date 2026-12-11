@@ -113,7 +113,9 @@ async function exchangeCode(input: {
   });
   const token = (await response.json()) as TokenResponse;
   if (!response.ok || !token.access_token) {
-    throw new Error(token.error_description || token.error || 'The hospital record did not issue a token.');
+    throw new Error(
+      token.error_description || token.error || 'The hospital record did not issue a token.',
+    );
   }
 
   return {
@@ -140,7 +142,10 @@ function fhirUser(idToken: string | undefined): string | undefined {
   const payload = idToken?.split('.')[1];
   if (!payload) return undefined;
   try {
-    const padded = payload.replaceAll('-', '+').replaceAll('_', '/').padEnd(Math.ceil(payload.length / 4) * 4, '=');
+    const padded = payload
+      .replaceAll('-', '+')
+      .replaceAll('_', '/')
+      .padEnd(Math.ceil(payload.length / 4) * 4, '=');
     const claims = JSON.parse(atob(padded)) as { fhirUser?: unknown };
     return typeof claims.fhirUser === 'string' ? claims.fhirUser : undefined;
   } catch {

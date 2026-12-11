@@ -62,7 +62,11 @@ export async function readSmartChart(
     patientId,
     birthDate: patient.birthDate,
     gender: patient.gender,
-    identifier: patient.identifier?.map((item) => item.value).filter(Boolean).join(', ') || undefined,
+    identifier:
+      patient.identifier
+        ?.map((item) => item.value)
+        .filter(Boolean)
+        .join(', ') || undefined,
     encounters: encounters.map((encounter) => ({
       id: encounter.id || encounterLabel(encounter),
       label: encounterLabel(encounter),
@@ -81,7 +85,9 @@ async function readPatient(
     return fhirRead<FhirPatient>(organizationId, session, `Patient/${session.patientId}`);
   }
   const bundle = await fhirRead<Bundle<FhirPatient>>(organizationId, session, 'Patient?_count=1');
-  const patient = bundle.entry?.find((entry) => entry.resource?.resourceType === 'Patient')?.resource;
+  const patient = bundle.entry?.find(
+    (entry) => entry.resource?.resourceType === 'Patient',
+  )?.resource;
   if (!patient?.id) {
     throw new Error('The sign-in did not include a patient chart.');
   }
@@ -109,12 +115,15 @@ async function fhirRead<T>(
   session: SmartPatientSession,
   path: string,
 ): Promise<T> {
-  const response = await fetch(deviceReachableUrl(`${session.fhirBase.replace(/\/$/, '')}/${path}`), {
-    headers: {
-      Authorization: `Bearer ${session.accessToken}`,
-      Accept: 'application/fhir+json',
+  const response = await fetch(
+    deviceReachableUrl(`${session.fhirBase.replace(/\/$/, '')}/${path}`),
+    {
+      headers: {
+        Authorization: `Bearer ${session.accessToken}`,
+        Accept: 'application/fhir+json',
+      },
     },
-  });
+  );
   if (response.status === 401) {
     await clearSmartSession(organizationId);
     throw new Error('The hospital sign-in expired.');
