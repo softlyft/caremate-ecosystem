@@ -13,6 +13,8 @@ export type CarePortalNavItem = {
    * list — prefix match but not when pathname is under `{href}/requests`
    */
   match?: 'exact' | 'prefix' | 'list';
+  /** Prefix that should not count as this item, such as a sibling page under the same path. */
+  excludePrefix?: string;
 };
 
 export type CarePortalNavGroup = {
@@ -21,6 +23,12 @@ export type CarePortalNavGroup = {
 };
 
 export function isCarePortalNavItemActive(pathname: string, item: CarePortalNavItem): boolean {
+  if (
+    item.excludePrefix &&
+    (pathname === item.excludePrefix || pathname.startsWith(`${item.excludePrefix}/`))
+  ) {
+    return false;
+  }
   if (pathname === item.href) return true;
 
   const match = item.match ?? 'prefix';

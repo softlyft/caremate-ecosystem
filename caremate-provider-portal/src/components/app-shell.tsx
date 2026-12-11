@@ -12,6 +12,7 @@ export function AppShell({
   organizationName,
   enabledModules,
   navBadges,
+  showDeveloper = false,
 }: {
   children: React.ReactNode;
   email: string;
@@ -19,14 +20,19 @@ export function AppShell({
   organizationName: string;
   enabledModules: ProviderModuleKey[];
   navBadges?: CarePortalNavBadges;
+  showDeveloper?: boolean;
 }) {
+  const navGroups = showDeveloper
+    ? PROVIDER_NAV_GROUPS
+    : PROVIDER_NAV_GROUPS.filter((group) => group.label !== 'Developer');
+
   return (
     <CarePortalShell
       email={email}
       role={role}
       organizationName={organizationName}
       workspaceSubtitle="Care Portal"
-      navGroups={PROVIDER_NAV_GROUPS}
+      navGroups={navGroups}
       enabledModules={enabledModules}
       navBadges={navBadges}
     >

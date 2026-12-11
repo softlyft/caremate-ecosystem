@@ -13,6 +13,8 @@ Shared Supabase project. Provider portal tables are cloud-authoritative; the mob
 | `consent_definitions` | CareMate / future org-custom consent catalog (FHIR-aligned) |
 | `patient_provider_consents` | Per-connection FHIR Consent–shaped grants (source of truth) |
 | `patient_provider_activities` | Timeline / audit-ish events |
+| `organization_platform_apps` | Verified-org API apps. `client_id`, `scopes`, `status` (`active` \| `disabled`). Secret is not stored here. |
+| `organization_platform_app_secrets` | SHA-256 of the app secret, one row per app |
 | `message_conversations` | Chat threads (`org_patient` \| `direct`) |
 | `message_participants` | User or organization party + read cursor |
 | `message_messages` | Message bodies |
@@ -110,6 +112,9 @@ Patient Connect gating uses `is_payer_org_verified` (`payer_profiles.verificatio
 | `20260825173000_payer_directory_hide_claim_email.sql` | Public `payer_directory` view without claim email |
 | `20260825174000_payer_email_unique_and_updated_at.sql` | Unique claim email + updated_at triggers |
 | `20260826180000_connection_graph_hardening.sql` | Patient ↔ payer connections + activities; disconnect/cancel RPCs; verified gates on request RPCs |
+| `20261211140000_organization_platform_apps.sql` | Platform apps and one-time secret hashes |
+| `20261211160000_platform_notification_grant.sql` | System `notifications` consent; app scope may include `notifications:write` |
+| `20261211180000_platform_message_scope.sql` | App scope may include `messages:write`; one platform idempotency key per message |
 
 Also depends on catalog / identity migrations: FHIR orgs (`provider_organizations`…), `profiles.patient_id`, Nearby RPC.
 
@@ -153,4 +158,5 @@ npm run db:types
 
 - [Messaging](./messaging.md)
 - [Connections](./connections.md)
+- [Platform API](./platform-api.md)
 - Shared index: [`../../supabase/docs/README.md`](../../supabase/docs/README.md)

@@ -201,6 +201,10 @@
       "health_timeline": {
         "title": "Health timeline",
         "description": "View-only logs from your health apps for a date range you choose. Not a file export. You can revoke anytime."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "This organisation can send you notices in CareMate. You can revoke this anytime."
       }
     },
     "requestsTitle": "Provider connection requests",

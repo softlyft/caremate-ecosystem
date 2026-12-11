@@ -11,7 +11,12 @@
  */
 
 /** Known CareMate system consent codes (i18n + offline). Not an allowlist for auth. */
-export const CAREMATE_SYSTEM_CONSENT_CODES = ['emergency', 'messaging', 'health_timeline'] as const;
+export const CAREMATE_SYSTEM_CONSENT_CODES = [
+  'emergency',
+  'messaging',
+  'health_timeline',
+  'notifications',
+] as const;
 
 export type CareMateSystemConsentCode = (typeof CAREMATE_SYSTEM_CONSENT_CODES)[number];
 
@@ -88,6 +93,13 @@ export const CONNECTION_CONSENTS: readonly ConnectionConsentDefinition[] = [
     fhirScope: 'patient-privacy',
     titleKey: 'nearby.connections.consents.health_timeline.title',
     descriptionKey: 'nearby.connections.consents.health_timeline.description',
+  },
+  {
+    scope: 'notifications',
+    dataClass: 'notifications',
+    fhirScope: 'patient-privacy',
+    titleKey: 'nearby.connections.consents.notifications.title',
+    descriptionKey: 'nearby.connections.consents.notifications.description',
   },
 ] as const;
 

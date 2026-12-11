@@ -20,6 +20,8 @@ Portal UI for org Messages still lives under `/app/broadcasts` (nav label: **Mes
 
 Legacy `provider_broadcasts` rows may still be written as send audit; the live inbox is `message_conversations` (`kind = 'org_patient'`).
 
+A verified organisation can also send **one** message into that same thread from its own app (`POST /platform-messages`). The patient still sees the organisation name and replies in CareMate. The app needs `messages:write`, and the patient’s messaging grant still applies. History is not returned. Direct messages and care-coordination rooms stay in the product above. Contract and QA: [Platform API](./platform-api.md), [PA-40–PA-47](./qa-testing.md#message).
+
 ## Direct messages
 
 | Piece | Detail |

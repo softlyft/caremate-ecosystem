@@ -68,6 +68,7 @@ describe('connection-consents', () => {
       'emergency',
       'messaging',
       'health_timeline',
+      'notifications',
     ]);
     expect(listGrantedConsents(['basic', 'emergency']).map((c) => c.scope)).toEqual(['emergency']);
     expect(listGrantedConsents(['basic', 'messaging']).map((c) => c.scope)).toEqual(['messaging']);

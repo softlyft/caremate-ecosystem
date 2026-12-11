@@ -8,6 +8,8 @@ import {
   Building2,
   Settings,
   Landmark,
+  Code2,
+  BookOpen,
   Cable,
 } from 'lucide-react';
 import type { CarePortalNavGroup } from '@/lib/care-portal-nav';
@@ -85,6 +87,23 @@ export const PROVIDER_NAV_GROUPS: CarePortalNavGroup[] = [
         match: 'exact',
       },
       { href: '/app/settings', label: 'Settings', icon: Settings, module: 'settings' },
+    ],
+  },
+  {
+    label: 'Developer',
+    items: [
+      {
+        href: '/app/developer',
+        label: 'Apps',
+        icon: Code2,
+        excludePrefix: '/app/developer/docs',
+      },
+      {
+        href: '/app/developer/docs',
+        label: 'Docs',
+        icon: BookOpen,
+        match: 'exact',
+      },
     ],
   },
 ];

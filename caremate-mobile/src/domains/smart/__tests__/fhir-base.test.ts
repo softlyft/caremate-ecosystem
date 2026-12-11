@@ -1,13 +1,20 @@
 import { rewriteLoopbackUrl } from '@/domains/smart/dev-host';
-import { redirectUriForBundle, SMART_REDIRECT_URI, normalizeFhirBaseUrl } from '@/domains/smart/fhir-base';
+import {
+  redirectUriForBundle,
+  SMART_REDIRECT_URI,
+  normalizeFhirBaseUrl,
+} from '@/domains/smart/fhir-base';
 import { authorizationUrl, sha256Url } from '@/domains/smart/pkce';
 
-jest.mock('expo-crypto', () => ({
-  CryptoDigestAlgorithm: { SHA256: 'SHA-256' },
-  CryptoEncoding: { BASE64: 'base64' },
-  digestStringAsync: async (_algorithm: string, value: string) =>
-    require('node:crypto').createHash('sha256').update(value).digest('base64'),
-}));
+jest.mock('expo-crypto', () => {
+  const { createHash } = jest.requireActual<typeof import('node:crypto')>('node:crypto');
+  return {
+    CryptoDigestAlgorithm: { SHA256: 'SHA-256' },
+    CryptoEncoding: { BASE64: 'base64' },
+    digestStringAsync: async (_algorithm: string, value: string) =>
+      createHash('sha256').update(value).digest('base64'),
+  };
+});
 
 describe('SMART FHIR base', () => {
   it('appends the R4 base to a server root', () => {
@@ -62,7 +69,11 @@ describe('SMART loopback rewrite', () => {
 
   it('sends the login browser through the local proxy and keeps the audience', () => {
     expect(
-      rewriteLoopbackUrl('http://localhost:3000/oauth?aud=http://localhost:8103/fhir/R4', host, true),
+      rewriteLoopbackUrl(
+        'http://localhost:3000/oauth?aud=http://localhost:8103/fhir/R4',
+        host,
+        true,
+      ),
     ).toBe('http://192.168.100.184:3010/oauth?aud=http://localhost:8103/fhir/R4');
     expect(rewriteLoopbackUrl('http://127.0.0.1:8103/oauth2/authorize', host, true)).toBe(
       'http://192.168.100.184:8113/oauth2/authorize',

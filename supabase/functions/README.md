@@ -72,6 +72,20 @@ Optional product ID overrides: `IAP_PRODUCT_PERSONAL_MONTHLY`, `IAP_PRODUCT_PERS
 
 `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` are provided automatically in hosted functions.
 
+## Platform API
+
+Verified organisations call these with a client id and secret, then a platform access token. `verify_jwt` is false. The `apikey` header is still the project anon key. Contract: [caremate-provider-portal/docs/platform-api.md](../../caremate-provider-portal/docs/platform-api.md).
+
+| Function | Call |
+|----------|------|
+| `platform-token` | `POST` client credentials → 15-minute token |
+| `platform-patients` | `GET` approved patients, or one by public CareMate id |
+| `platform-notify` | `POST` one bell notice when the app may notify and the patient granted Notifications |
+| `platform-emergency` | `GET` emergency profile when the patient granted Emergency profile |
+| `platform-messages` | `POST` one organisation-thread message when the app may message and the patient granted messaging |
+
+Emergency reads and message sends use `GATEWAY_MASTER_KEY`, the same key as the Health Data Gateway. Set it with `supabase secrets set` on that project. Do not commit it.
+
 ## Email / push functions
 
 | Function | Trigger |
