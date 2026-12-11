@@ -73,6 +73,7 @@
     "connectPendingOutbound": "Waiting for the provider to approve",
     "connectPendingInbound": "This provider wants to connect",
     "connectApproved": "Connected",
+    "retrieveRecords": "Retrieve clinical data",
     "connectRejected": "Connection was declined",
     "connectUnavailable": "Connection isn't available for this listing yet",
     "connectGuest": "Sign in to connect with providers",
@@ -249,6 +250,21 @@
     "payerDisconnectHint": "End this connection. You can send a new request later.",
     "viewOrg": "View insurer profile",
     "viewOrgProfile": "View insurer profile"
+  },
+  "ehr": {
+    "title": "Clinical record",
+    "intro": "Sign in at the hospital to approve access to your chart. CareMate stores the sign-in on this device.",
+    "retrieve": "Retrieve clinical data",
+    "opening": "Opening the hospital sign-in…",
+    "loading": "Opening your chart…",
+    "unavailableTitle": "Clinical data is unavailable",
+    "unavailableMessage": "This organisation has not published an EHR connection for connected patients.",
+    "emptyEncounters": "No visits on this chart yet.",
+    "emptyConditions": "No conditions on this chart yet.",
+    "encounters": "Visits",
+    "conditions": "Conditions",
+    "signOut": "Remove hospital sign-in",
+    "failed": "The chart could not be opened."
   },
   "careTeam": {
     "providerTitle": "Private Care Team",

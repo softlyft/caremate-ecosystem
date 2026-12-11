@@ -6,6 +6,7 @@ import {
   FileText,
   Heart,
   Link2,
+  Activity,
   MapPinned,
   MessageCircle,
   QrCode,
@@ -208,6 +209,19 @@ export default function AppLayout() {
         <Stack.Screen
           name="articles/reading"
           options={learnArticleHeaderOptions(t('nav.reading'))}
+        />
+        <Stack.Screen
+          name="providers/ehr/[organizationId]"
+          options={glossyStackHeaderOptions({
+            title: t('nearby.ehr.title'),
+            accent: palette.brandBlue,
+            soft: palette.brandBlueLight,
+            softEnd: '#EFF6FF',
+            titleColor: palette.brandBlue,
+            icon: Activity,
+            backAccessibilityLabel: t('nav.backToNearby'),
+            backFallbackHref: '/(app)/(tabs)/providers',
+          })}
         />
         <Stack.Screen
           name="providers/[id]"

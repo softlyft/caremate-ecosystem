@@ -2101,6 +2101,63 @@ export type Database = {
         }
         Relationships: []
       }
+      organization_smart_client_secrets: {
+        Row: {
+          organization_id: string
+          secret: string
+          updated_at: string
+        }
+        Insert: {
+          organization_id: string
+          secret: string
+          updated_at?: string
+        }
+        Update: {
+          organization_id?: string
+          secret?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      organization_smart_clients: {
+        Row: {
+          client_id: string
+          created_at: string
+          created_by: string | null
+          display_name: string | null
+          fhir_base_url: string
+          id: string
+          organization_id: string
+          scopes: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          created_by?: string | null
+          display_name?: string | null
+          fhir_base_url: string
+          id?: string
+          organization_id: string
+          scopes?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          created_by?: string | null
+          display_name?: string | null
+          fhir_base_url?: string
+          id?: string
+          organization_id?: string
+          scopes?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           body: string
