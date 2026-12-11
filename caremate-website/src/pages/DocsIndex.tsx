@@ -26,7 +26,7 @@ const DOCS = [
     audience: 'Clinics & organizations',
     title: 'Provider guide',
     description:
-      'Claim your organization, connect with patients, message securely, and manage staff in the Provider Portal.',
+      'Claim your organization, connect with patients, message securely, and manage staff in Care Portal.',
   },
 ] as const;
 

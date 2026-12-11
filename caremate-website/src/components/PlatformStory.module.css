@@ -1,0 +1,160 @@
+.section,
+.sectionAlt {
+  padding: clamp(2.75rem, 7vw, 5.5rem) var(--space-md);
+}
+
+.section {
+  background: #fff;
+}
+
+.sectionAlt {
+  background: var(--cm-surface);
+}
+
+.intro {
+  max-width: var(--max-width);
+  margin: 0 auto 2rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.intro > * {
+  max-width: 44rem;
+}
+
+.intro h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.8vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--cm-text);
+  text-wrap: balance;
+}
+
+.intro p,
+.problemCard p,
+.layerCard p,
+.productCard p {
+  margin: 0;
+  color: var(--cm-text-secondary);
+  line-height: 1.6;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--cm-primary-dark);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.problemGrid,
+.layerGrid,
+.cardGrid,
+.audienceGrid,
+.faqGrid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.problemCard,
+.layerCard,
+.productCard {
+  padding: 1.35rem 1.25rem;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+}
+
+.sectionAlt .problemCard,
+.sectionAlt .layerCard,
+.sectionAlt .productCard {
+  background: #fff;
+}
+
+.problemCard h3,
+.layerCard h3,
+.productCard h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+  color: var(--cm-text);
+}
+
+.layerSummary {
+  color: var(--cm-text);
+  font-weight: 650;
+}
+
+.layerCard a,
+.productCard a,
+.linkRow a {
+  color: var(--cm-primary-dark);
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--cm-primary-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.layerHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .section,
+  .sectionAlt {
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+
+  .problemGrid,
+  .layerGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cardGrid,
+  .audienceGrid,
+  .faqGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .cardGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .audienceGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

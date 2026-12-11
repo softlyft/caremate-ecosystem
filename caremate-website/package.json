@@ -8,6 +8,7 @@
     "dev": "vite --port 5175",
     "prebuild": "node scripts/generate-seo-assets.mjs",
     "build": "tsc -b && vite build",
+    "postbuild": "node scripts/prerender-routes.mjs",
     "generate:seo": "node scripts/generate-seo-assets.mjs",
     "preview": "vite preview --port 5175",
     "typecheck": "tsc -b --pretty false",

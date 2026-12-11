@@ -1,39 +1,44 @@
 import { Link } from 'react-router-dom';
 
 import { BRAND } from '@/lib/brand';
+import { LEGAL_LINKS, PLAN_LINKS, PLATFORM_LAYERS, RESOURCE_LINKS } from '@/lib/platform';
 import styles from './SiteFooter.module.css';
 
 const FOOTER_COLUMNS = [
   {
-    title: 'Explore',
+    title: 'Platform',
     links: [
-      { to: '/docs', label: 'Docs' },
-      { to: '/articles', label: 'Articles' },
-      { to: '/pricing', label: 'Pricing' },
+      { to: '/platform', label: 'Platform overview' },
+      ...PLATFORM_LAYERS.map((layer) => ({ to: layer.path, label: layer.name })),
     ],
   },
   {
-    title: 'Solutions',
+    title: 'Products',
     links: [
-      { to: '/ccn', label: 'Community' },
+      { to: '/integration/patient-app', label: 'Patient app' },
+      { to: '/integration/care-portal', label: 'Care Portal' },
+      { to: '/integration/developer-api', label: 'Developer API' },
+      { to: '/ehr', label: 'EHR' },
+      { to: '/lab', label: 'Laboratory information system' },
+    ],
+  },
+  {
+    title: 'Explore',
+    links: [
+      ...RESOURCE_LINKS,
       { to: '/providers', label: 'For providers' },
-      { to: '/providers/pricing', label: 'Provider plans' },
-      { to: '/payers/pricing', label: 'Payer plans' },
-      { to: '/docs/patient', label: 'Patient guide' },
-      { to: '/docs/providers', label: 'Provider guide' },
+      ...PLAN_LINKS,
+      { to: '/patients', label: 'For patients' },
+      { to: '/developers', label: 'For developers' },
+      { to: '/payers', label: 'For payers' },
+      { to: '/contact', label: 'Contact' },
     ],
   },
   {
     title: 'Legal',
-    links: [
-      { to: '/security', label: 'Security' },
-      { to: '/privacy', label: 'Privacy' },
-      { to: '/terms', label: 'Terms' },
-      { to: '/refunds', label: 'Refunds' },
-      { to: '/delete-account', label: 'Delete account' },
-    ],
+    links: LEGAL_LINKS,
   },
-] as const;
+];
 
 /** Footer destinations should always open at the top of the page. */
 function scrollPageToTop() {
@@ -53,6 +58,9 @@ export function SiteFooter() {
           <div>
             <p className={styles.name}>{BRAND.name}</p>
             <p className={styles.tagline}>{BRAND.tagline}</p>
+            <p className={styles.tagline}>
+              Connecting people, providers, and digital health services.
+            </p>
             <p className={styles.byline}>Built by SoftLyft</p>
           </div>
         </div>

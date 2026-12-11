@@ -1,0 +1,33 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.live {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
+.beta {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.tested {
+  color: #1e3a8a;
+  background: #e0e7ff;
+}
+
+.planned {
+  color: #57534e;
+  background: #f5f5f4;
+  border-color: #e7e5e4;
+}

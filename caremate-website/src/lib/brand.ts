@@ -35,12 +35,12 @@ export const APP_STORE_URLS = {
   android: 'https://play.google.com/store/apps/details?id=com.softlyft.caremate',
 } as const;
 
-/** CareMate Community Network — marketing page on the website; join on the community portal. */
+/** CareMate Community Network — marketing page on the website; sign in or join on the community portal. */
 export const COMMUNITY_URLS = {
-  join: `${communityPortalUrl}/join`,
-  /** Hostname for display copy (no scheme). */
-  joinHost: new URL(communityPortalUrl).host,
-  marketingHost: new URL(siteUrl).host,
+  /** Community Portal sign-in, where members join and sign in. */
+  login: `${communityPortalUrl}/login`,
+  /** Host and path for display copy (no scheme). */
+  loginDisplay: `${new URL(communityPortalUrl).host}/login`,
 } as const;
 
 /** Personal Health Intelligence Network — CareMate product branding. */

@@ -24,6 +24,10 @@ import { PayerPricingPage } from '@/pages/PayerPricing';
 import { ProviderGuidePage } from '@/pages/ProviderGuide';
 import { ProvidersPage } from '@/pages/Providers';
 import { TermsPage } from '@/pages/Terms';
+import { ProductLanding } from '@/components/ProductLanding';
+import { LANDINGS } from '@/lib/landings';
+import { PlatformPage } from '@/components/PlatformPage';
+import { PLATFORM_PAGES, platformPage } from '@/lib/platform';
 import { WelcomePage } from '@/pages/Welcome';
 
 function normalizePath(pathname: string): string {
@@ -47,13 +51,12 @@ function EmergencyShareOpen() {
 function MarketingChrome({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   const path = normalizePath(pathname);
-  const isWelcome = path === '/';
   const staticSeo = STATIC_PAGE_SEO[path];
 
   return (
     <>
       {staticSeo ? <DocumentMeta seo={{ ...staticSeo, path }} /> : null}
-      <SiteHeader tone={isWelcome ? 'hero' : 'light'} />
+      <SiteHeader tone="light" />
       {children}
       <SiteFooter />
     </>
@@ -75,6 +78,23 @@ function OpenInAppRoute({
       <DocumentMeta seo={seoForPath(pathname)} />
       <OpenInAppPage title={title} description={description} appPath={appPath} />
     </>
+  );
+}
+
+function PlatformRoute() {
+  const { pathname } = useLocation();
+  const page = platformPage(normalizePath(pathname));
+  if (!page) {
+    return <Navigate to="/" replace />;
+  }
+  return (
+    <MarketingChrome>
+      {page.landing ? (
+        <ProductLanding content={LANDINGS[page.landing]} />
+      ) : (
+        <PlatformPage page={page} />
+      )}
+    </MarketingChrome>
   );
 }
 
@@ -172,6 +192,10 @@ export default function App() {
               <ProviderGuidePage />
             </MarketingChrome>
           }
+        />
+        <Route
+          path="/integration/provider-portal"
+          element={<Navigate to="/integration/care-portal" replace />}
         />
         <Route path="/guide" element={<Navigate to="/docs/patient" replace />} />
         <Route path="/ccn/guide" element={<Navigate to="/docs/community" replace />} />
@@ -280,6 +304,9 @@ export default function App() {
             </MarketingChrome>
           }
         />
+        {PLATFORM_PAGES.map((page) => (
+          <Route key={page.path} path={page.path} element={<PlatformRoute />} />
+        ))}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

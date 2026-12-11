@@ -11,12 +11,18 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
 const publicDir = join(root, 'public');
-const siteUrlRaw = process.env.VITE_SITE_URL?.trim() || process.env.SITE_URL?.trim() || '';
+import { loadTs, siteEnv } from './lib/load-ts.mjs';
+
+const siteUrlRaw = siteEnv().VITE_SITE_URL?.trim() || '';
 if (!siteUrlRaw) {
   console.error('VITE_SITE_URL (or SITE_URL) is required to generate SEO assets.');
   process.exit(1);
 }
 const siteUrl = siteUrlRaw.replace(/\/$/, '');
+
+const { PLATFORM_PAGES, PLATFORM_LAYERS } = await loadTs('src/lib/platform.ts');
+const { HOME_FAQ } = await loadTs('src/lib/faq.ts');
+const { LANDINGS } = await loadTs('src/lib/landings.ts');
 
 const LEGACY_CATEGORY_ID_MAP = {
   heart: 'conditions',
@@ -68,10 +74,11 @@ function xmlEscape(value) {
     .replace(/'/g, '&apos;');
 }
 
-const staticPaths = [
-  '/',
+const utilityPaths = [
   '/pricing',
   '/providers',
+  '/providers/pricing',
+  '/payers/pricing',
   '/ccn',
   '/docs',
   '/docs/patient',
@@ -84,6 +91,19 @@ const staticPaths = [
   '/refunds',
   '/delete-account.html',
 ];
+
+const platformPaths = PLATFORM_PAGES.map((page) => page.path);
+const staticPaths = ['/', ...new Set([...platformPaths, ...utilityPaths])];
+const legalPaths = new Set(['/privacy', '/terms', '/refunds', '/delete-account.html']);
+
+function priorityFor(path) {
+  if (path === '/') return '1.0';
+  if (path === '/platform') return '0.9';
+  if (PLATFORM_LAYERS.some((layer) => layer.path === path)) return '0.9';
+  if (platformPaths.includes(path)) return '0.8';
+  if (legalPaths.has(path)) return '0.3';
+  return '0.6';
+}
 
 function learnJsonEntries() {
   return JSON.parse(readFileSync(join(root, '../caremate-admin-portal/data/learn.json'), 'utf8'));
@@ -156,7 +176,7 @@ const { articlePaths, categoryPaths } = articlePathsFromLearn(learn);
 
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
-  ...staticPaths.map((path) => ({ path, priority: path === '/' ? '1.0' : '0.8' })),
+  ...staticPaths.map((path) => ({ path, priority: priorityFor(path) })),
   ...[...categoryPaths].sort().map((path) => ({ path, priority: '0.7' })),
   ...articlePaths.map((path) => ({ path, priority: '0.6' })),
 ];
@@ -179,7 +199,33 @@ ${urls
 const robots = `User-agent: *
 Allow: /
 
+# AI and answer-engine crawlers are welcome to read public pages.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 # App deep-link / auth landing pages — not for indexing
+User-agent: *
 Disallow: /auth/
 Disallow: /billing/
 Disallow: /emergency/share/
@@ -187,37 +233,74 @@ Disallow: /emergency/share/
 Sitemap: ${siteUrl}/sitemap.xml
 `;
 
+const pageLine = (page) =>
+  `- [${page.name}](${siteUrl}${page.path})${page.status ? ` (${page.status})` : ''}: ${page.seoDescription}`;
+
+const byLayer = (layerId) => PLATFORM_PAGES.filter((page) => page.layer === layerId);
+const layerSection = (layer) => {
+  const pages = byLayer(layer.id);
+  return `### ${layer.name}
+
+${layer.summary} ${layer.detail}
+
+${pages.map(pageLine).join('\n')}
+`;
+};
+const audiencePages = PLATFORM_PAGES.filter((page) => page.layer === 'audience');
+const platformPage = PLATFORM_PAGES.find((page) => page.path === '/platform');
+
 const llms = `# CareMate
 
-> CareMate is a Personal Health Intelligence Network (PHIN): an offline-first mobile health app with an emergency profile, nearby care discovery, Learn articles, and personal trackers (vitals, medication, checkups, period, pregnancy, immunization).
+> CareMate is a Personal Health Intelligence Network (PHIN) that connects people, healthcare organisations and digital health services through three platform layers: Integration, Interoperability and Intelligence. It is built by SoftLyft for Africa.
 
-CareMate helps people keep critical health details ready when care is needed, discover nearby providers, and organize everyday health tracking. Selected data can sync to the cloud for signed-in accounts. CareMate does not sell personal health information.
+CareMate brings together a patient app for individuals and families, a Care Portal, an EHR, a laboratory information system, a developer API and standards-based exchange with FHIR R4 and SMART on FHIR. Patient identity, consent and permission decide what moves between participants. CareMate does not sell identifiable patient data.
 
-## Product
+Status language on this site is literal. Live means available now. Beta means early access for verified organisations. Tested means exercised with a compatible application or sandbox. Planned means a direction, not a released product. The Intelligence layer is planned.
 
-- Homepage: ${siteUrl}/
-- Pricing: ${siteUrl}/pricing
-- Patient guide: ${siteUrl}/docs/patient
-- Security: ${siteUrl}/security
-- Privacy: ${siteUrl}/privacy
-- Terms: ${siteUrl}/terms
-- Refunds: ${siteUrl}/refunds
-- Delete account: ${siteUrl}/delete-account.html
+## Platform
 
-## Solutions
+- [Platform overview](${siteUrl}/platform) (Personal Health Intelligence Network): ${platformPage?.seoDescription ?? ''}
 
-- Providers (healthcare organizations): ${siteUrl}/providers
-- Provider guide: ${siteUrl}/docs/providers
-- CareMate Community Network (CCN): ${siteUrl}/ccn
-- Community guide: ${siteUrl}/docs/community
-- Docs index: ${siteUrl}/docs
+${PLATFORM_LAYERS.map(layerSection).join('\n')}
+## Audiences
 
-## Learn
+- [For providers](${siteUrl}/providers): Care Portal, EHR and laboratory information system for clinics, hospitals, pharmacies and laboratories.
+${audiencePages.map(pageLine).join('\n')}
+- [Provider plans](${siteUrl}/providers/pricing): Care Portal plans for healthcare organisations.
+- [Payer plans](${siteUrl}/payers/pricing): Support Team plans for payers and insurers.
+- [App pricing](${siteUrl}/pricing): Free, Premium and Family plans for the patient app.
 
-Trusted health education articles for patients and families:
+## Key facts by page
 
-- Articles index: ${siteUrl}/articles
-- Categories cover prevention, conditions, symptoms, family health, emergency, care navigation, medicines, mental health, tests, and nutrition.
+${Object.values(LANDINGS)
+  .map((landing) => {
+    const facts = landing.faq.items
+      .slice(0, 2)
+      .map((item) => `**${item.question}** ${item.answer}`)
+      .join('\n\n');
+    return `### ${landing.name} (${siteUrl}${landing.path})\n\n${landing.summary}\n\n${facts}\n`;
+  })
+  .join('\n')}
+## Frequently asked questions
+
+${HOME_FAQ.map((item) => `**${item.question}** ${item.answer}`).join('\n\n')}
+
+## Resources
+
+- [Documentation index](${siteUrl}/docs)
+- [Patient guide](${siteUrl}/docs/patient)
+- [Provider guide](${siteUrl}/docs/providers)
+- [Community guide](${siteUrl}/docs/community)
+- [CareMate Community Network](${siteUrl}/ccn)
+- [Learn articles](${siteUrl}/articles): health education on prevention, conditions, symptoms, family health, emergency care, care navigation, medicines, mental health, tests and nutrition.
+
+## Trust and legal
+
+- [Security](${siteUrl}/security)
+- [Privacy](${siteUrl}/privacy)
+- [Terms](${siteUrl}/terms)
+- [Refunds](${siteUrl}/refunds)
+- [Delete account](${siteUrl}/delete-account.html)
 
 ## Apps
 

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 
-import { BRAND, PROVIDER_CAPABILITIES, PROVIDER_ORG_TYPES } from '@/lib/brand';
+import { PROVIDER_CAPABILITIES, PROVIDER_ORG_TYPES } from '@/lib/brand';
 import styles from './Providers.module.css';
 
 export function ProvidersPage() {
@@ -12,7 +12,7 @@ export function ProvidersPage() {
           <p className={styles.eyebrow}>For healthcare organizations</p>
           <h1 id="providers-heading">Stay connected with CareMate patients</h1>
           <p className={styles.lead}>
-            The CareMate Provider Portal is a patient engagement channel — not an HMS or EHR. Keep
+            Care Portal is a patient engagement channel — not an HMS or EHR. Keep
             your clinical systems. CareMate gives you a trusted way to connect with patients who
             already use the CareMate app.
           </p>
@@ -139,7 +139,7 @@ export function ProvidersPage() {
             </Link>
           </div>
           <p className={styles.footnote}>
-            {BRAND.name} Provider Portal is operated by SoftLyft. Patients download the CareMate app
+            Care Portal is operated by SoftLyft. Patients download the CareMate app
             separately.
           </p>
         </div>
