@@ -63,9 +63,9 @@ export function CcnGuidePage() {
             ID (generate one if needed).
           </li>
           <li>
-            Open the Community Portal join page (
-            <a href={COMMUNITY_URLS.join}>{COMMUNITY_URLS.joinHost}/join</a>) — or start from{' '}
-            <Link to="/ccn">{COMMUNITY_URLS.marketingHost}/ccn</Link> and tap Join.
+            Open the Community Portal (
+            <a href={COMMUNITY_URLS.login}>{COMMUNITY_URLS.loginDisplay}</a>) — or start from the{' '}
+            <Link to="/ccn">Community Network page</Link> and tap Join.
           </li>
           <li>Enter your 12-digit CareMate Patient ID.</li>
           <li>
@@ -168,7 +168,7 @@ export function CcnGuidePage() {
           </li>
           <li>
             Use the same CareMate account everywhere — mobile app, Community Portal, and (for
-            organizations) Provider Portal claim flows are separate products with different roles.
+            organizations) Care Portal claim flows are separate products with different roles.
           </li>
           <li>
             For chapter setup, awards, or portal access issues, contact SoftLyft — the team that
@@ -184,7 +184,7 @@ export function CcnGuidePage() {
           {' · '}
           <Link to="/docs/patient">Patient guide</Link>
           {' · '}
-          <a href={COMMUNITY_URLS.join}>Join now</a>
+          <a href={COMMUNITY_URLS.login}>Join now</a>
         </p>
       </article>
     </main>

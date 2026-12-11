@@ -1,33 +1,139 @@
 # CareMate
 
-> CareMate is a Personal Health Intelligence Network (PHIN): an offline-first mobile health app with an emergency profile, nearby care discovery, Learn articles, and personal trackers (vitals, medication, checkups, period, pregnancy, immunization).
+> CareMate is a Personal Health Intelligence Network (PHIN) that connects people, healthcare organisations and digital health services through three platform layers: Integration, Interoperability and Intelligence. It is built by SoftLyft for Africa.
 
-CareMate helps people keep critical health details ready when care is needed, discover nearby providers, and organize everyday health tracking. Selected data can sync to the cloud for signed-in accounts. CareMate does not sell personal health information.
+CareMate brings together a patient app for individuals and families, a Care Portal, an EHR, a laboratory information system, a developer API and standards-based exchange with FHIR R4 and SMART on FHIR. Patient identity, consent and permission decide what moves between participants. CareMate does not sell identifiable patient data.
 
-## Product
+Status language on this site is literal. Live means available now. Beta means early access for verified organisations. Tested means exercised with a compatible application or sandbox. Planned means a direction, not a released product. The Intelligence layer is planned.
 
-- Homepage: https://getcaremate.com/
-- Pricing: https://getcaremate.com/pricing
-- Patient guide: https://getcaremate.com/docs/patient
-- Security: https://getcaremate.com/security
-- Privacy: https://getcaremate.com/privacy
-- Terms: https://getcaremate.com/terms
-- Refunds: https://getcaremate.com/refunds
+## Platform
 
-## Solutions
+- [Platform overview](https://getcaremate.com/platform) (Personal Health Intelligence Network): CareMate is a Personal Health Intelligence Network for Africa: integration, FHIR interoperability and planned intelligence, governed by patient consent.
 
-- Providers (healthcare organizations): https://getcaremate.com/providers
-- Provider guide: https://getcaremate.com/docs/providers
-- CareMate Community Network (CCN): https://getcaremate.com/ccn
-- Community guide: https://getcaremate.com/docs/community
-- Docs index: https://getcaremate.com/docs
+### Integration
 
-## Learn
+Connect people, providers and applications. Patient app, Care Portal, developer API and connected services.
 
-Trusted health education articles for patients and families:
+- [Integration](https://getcaremate.com/integration): CareMate Integration connects the patient app, Care Portal, messaging and the Developer API so people, providers and applications can work together.
+- [Patient app](https://getcaremate.com/integration/patient-app) (Live): The CareMate app for iOS and Android: an offline-first personal and family health app with an emergency profile, nearby care, health articles and trackers.
+- [Care Portal](https://getcaremate.com/integration/care-portal) (Live): Care Portal connects providers, payers, startups and other organisations with CareMate patients and the platform, with verification and patient consent.
+- [Developer API](https://getcaremate.com/integration/developer-api) (Beta): The CareMate Developer API is in beta for verified organisations that need controlled, consent-based access to approved platform capabilities.
+- [Messaging](https://getcaremate.com/integration/messaging) (Live): CareMate messaging connects patients with the clinics, laboratories and organisations they have agreed to hear from, in two-way threads.
 
-- Articles index: https://getcaremate.com/articles
-- Categories cover prevention, conditions, symptoms, family health, emergency, care navigation, medicines, mental health, tests, and nutrition.
+### Interoperability
+
+Connect healthcare systems and information. EHR, laboratory information systems, standards-based exchange and the interoperability gateway.
+
+- [Interoperability](https://getcaremate.com/interoperability): CareMate interoperability connects EHR, laboratory systems and apps with HL7 FHIR R4 and SMART on FHIR, with patient consent deciding what moves.
+- [EHR](https://getcaremate.com/ehr) (Live): CareMate EHR is a web-based electronic health record for clinics and hospitals: patient records, orders and results on FHIR R4, connected to CareMate LIS.
+- [Laboratory information system](https://getcaremate.com/lab) (Live): CareMate LIS is a laboratory information system for test orders, samples, worklists and results, connected to CareMate EHR and the platform on FHIR R4.
+- [Interoperability gateway](https://getcaremate.com/interoperability/gateway) (Tested): The CareMate interoperability gateway provides standards-based, permission-aware exchange for approved partner systems. SMART on FHIR has been tested with a compatible application.
+- [FHIR and SMART on FHIR](https://getcaremate.com/interoperability/fhir) (Tested): CareMate uses FHIR R4 and SMART on FHIR for patient-authorised access to health information. The flow has been tested with a compatible application and sandbox.
+- [Offline-capable workflows](https://getcaremate.com/interoperability/offline) (Planned): Offline-capable desktop workflows for CareMate EHR and LIS are a planned direction for facilities with unreliable connectivity, not a released product.
+
+### Intelligence
+
+Make connected health information more useful. Health insights, analytics and future intelligent health experiences.
+
+- [Intelligence](https://getcaremate.com/intelligence): CareMate Intelligence is the planned foundation for health insights, population analytics and preventive experiences on governed, consented health information.
+- [Health insights](https://getcaremate.com/intelligence/health-insights) (Planned): CareMate health insights is a planned experience to help people and families understand patterns in the health information they have connected.
+- [Population and care analytics](https://getcaremate.com/intelligence/analytics) (Planned): CareMate population and care analytics is a planned capability for organisations to understand service patterns using appropriately governed health data.
+- [Developer intelligence](https://getcaremate.com/intelligence/developer-services) (Planned): CareMate developer intelligence services are a planned way for authorised developers to build specialised health experiences under the same consent rules.
+- [Preventive health](https://getcaremate.com/intelligence/preventive-health) (Planned): CareMate preventive health experiences are a planned direction for acting earlier on connected health information, not a live clinical-decision product.
+
+## Audiences
+
+- [For providers](https://getcaremate.com/providers): Care Portal, EHR and laboratory information system for clinics, hospitals, pharmacies and laboratories.
+- [For patients](https://getcaremate.com/patients): CareMate for patients and families: an offline-first app for emergency details, nearby care, health articles, messages, family profiles and health trackers.
+- [For developers](https://getcaremate.com/developers): Build on CareMate with the beta Developer API, FHIR and SMART on FHIR for verified organisations and permissioned access to health information.
+- [For payers and institutions](https://getcaremate.com/payers): CareMate for payers, HMOs and institutions: Support Team plans today and a path to wider partnerships in connected healthcare services and data exchange.
+- [Contact](https://getcaremate.com/contact): Contact CareMate about the app, a provider deployment, developer access, or a partnership.
+- [Provider plans](https://getcaremate.com/providers/pricing): Care Portal plans for healthcare organisations.
+- [Payer plans](https://getcaremate.com/payers/pricing): Support Team plans for payers and insurers.
+- [App pricing](https://getcaremate.com/pricing): Free, Premium and Family plans for the patient app.
+
+## Key facts by page
+
+### CareMate EHR (https://getcaremate.com/ehr)
+
+CareMate EHR helps clinics, hospitals and other healthcare providers keep patient records and run everyday care workflows, on FHIR R4 and the same patient-authorised connections as the rest of CareMate.
+
+**What is an electronic health record (EHR)?** An electronic health record (EHR) is a digital system that keeps a patient’s clinical information, such as demographics, encounters, medications, orders and results, in one place for the care team. CareMate EHR is a web-based EHR for clinics, hospitals and other healthcare providers.
+
+**What is CareMate EHR?** CareMate EHR is an electronic health record for clinics, hospitals and other healthcare providers. It keeps patient records and supports everyday care workflows, and it sits in the interoperability layer of the CareMate platform.
+
+### CareMate LIS (https://getcaremate.com/lab)
+
+CareMate LIS helps laboratories manage test orders, samples and results, and connects laboratory information with CareMate EHR and the wider CareMate platform through open standards.
+
+**What is a laboratory information system (LIS)?** A laboratory information system (LIS) is software that manages a laboratory’s workflow: test orders, sample tracking, worklists and the release of results. CareMate LIS does this and connects results with CareMate EHR and the wider CareMate platform.
+
+**What is CareMate LIS?** CareMate LIS is a laboratory information system for independent laboratories and laboratory organisations. It handles test orders, samples, worklists and results, and it connects laboratory information with the wider CareMate platform.
+
+### CareMate Integration (https://getcaremate.com/integration)
+
+The CareMate integration layer brings together patient experiences, provider tools and controlled developer access, creating practical ways for people and services to connect with the wider platform.
+
+**What is a healthcare integration platform?** A healthcare integration platform connects the applications that people and organisations use, such as patient apps, provider portals and APIs, so information and workflows can move between them. CareMate Integration is that layer of the CareMate platform.
+
+**What is the CareMate integration layer?** It is the part of the CareMate platform that people, providers and applications use: the patient app, Care Portal, messaging and the Developer API.
+
+### CareMate Interoperability (https://getcaremate.com/interoperability)
+
+CareMate’s interoperability layer is designed to help healthcare organisations connect clinical applications and exchange structured health information through standards-based approaches.
+
+**What is healthcare interoperability?** Healthcare interoperability is the ability of different health information systems and applications to exchange and use patient information securely and consistently. CareMate does this with HL7 FHIR R4 and SMART on FHIR, with patient consent deciding what moves.
+
+**What are FHIR and SMART on FHIR?** FHIR (Fast Healthcare Interoperability Resources) is an HL7 standard for exchanging healthcare information electronically. SMART on FHIR is a standard way for an application to request authorised access to data in a FHIR-based record. CareMate uses both, and the patient-authorised flow has been tested with a compatible application and sandbox.
+
+### CareMate Intelligence (https://getcaremate.com/intelligence)
+
+CareMate’s intelligence layer is the foundation for health trends, analytics and future personalised experiences built on appropriately governed health information.
+
+**What is health intelligence?** Health intelligence is the use of connected, governed health information to produce understanding, such as trends and insights. CareMate Intelligence is planned and is not a released product.
+
+**What is the CareMate intelligence layer?** It is the planned foundation for health trends, analytics and future personalised experiences built on appropriately governed health information.
+
+### CareMate Patient App (https://getcaremate.com/integration/patient-app)
+
+The consumer mobile experience is the way a person enters the network: emergency details, nearby care, Learn, messages, family and personal health tools.
+
+**Is there a health app that keeps my emergency information available offline?** Yes. The CareMate app keeps an emergency profile on your phone, with blood group, genotype, allergies, medications and emergency contacts, so you can open it without an internet connection and share it when it counts.
+
+**What is the CareMate app?** CareMate is a personal and family health app for iOS and Android. It keeps emergency details, nearby care, trusted health articles, messages and personal health trackers in one place.
+
+## Frequently asked questions
+
+**What is CareMate?** CareMate is a Personal Health Intelligence Network (PHIN) that connects people, healthcare organisations and digital health services through three layers: Integration, Interoperability and Intelligence.
+
+**What is a Personal Health Intelligence Network?** A Personal Health Intelligence Network connects a person’s health information, the organisations that care for them and the services built on top of that information, with patient consent and open standards deciding what moves. CareMate’s patient app, Care Portal, messaging, EHR and laboratory information system are live. The intelligence layer is planned.
+
+**Does CareMate support FHIR and SMART on FHIR?** CareMate uses FHIR R4 and SMART on FHIR for standards-based exchange. The patient-authorised SMART on FHIR flow has been tested with a compatible application and sandbox. Access depends on patient consent and verified organisations.
+
+**Is CareMate an electronic health record (EHR)?** CareMate offers a CareMate EHR for digital clinical information workflows and a CareMate laboratory information system (LIS) for laboratory workflows. Care Portal is separate: it connects verified organisations with CareMate patients and is not an EHR.
+
+**Who can use CareMate?** Patients and families use the CareMate app on iOS and Android, which has a free plan. Healthcare providers, payers, startups and other third-party organisations use Care Portal to connect with patients or to integrate and build on CareMate. Providers and laboratories also use the EHR and laboratory information system. Developer API access is in beta for verified organisations. Institutions can explore partnerships.
+
+**Which CareMate products are live, in beta or planned?** Live: patient app, Care Portal, messaging, EHR and laboratory information system. Beta: Developer API. Tested: interoperability gateway and FHIR with SMART on FHIR. Planned: the Intelligence layer, including health insights, population and care analytics, and developer intelligence.
+
+**Does CareMate sell patient data?** No. CareMate does not sell identifiable patient data. Patient identity, consent and permission decide what moves, and registered organisations receive controlled access.
+
+## Resources
+
+- [Documentation index](https://getcaremate.com/docs)
+- [Patient guide](https://getcaremate.com/docs/patient)
+- [Provider guide](https://getcaremate.com/docs/providers)
+- [Community guide](https://getcaremate.com/docs/community)
+- [CareMate Community Network](https://getcaremate.com/ccn)
+- [Learn articles](https://getcaremate.com/articles): health education on prevention, conditions, symptoms, family health, emergency care, care navigation, medicines, mental health, tests and nutrition.
+
+## Trust and legal
+
+- [Security](https://getcaremate.com/security)
+- [Privacy](https://getcaremate.com/privacy)
+- [Terms](https://getcaremate.com/terms)
+- [Refunds](https://getcaremate.com/refunds)
+- [Delete account](https://getcaremate.com/delete-account.html)
 
 ## Apps
 

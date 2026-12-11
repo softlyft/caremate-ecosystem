@@ -1,0 +1,26 @@
+.phone {
+  width: min(100%, 280px);
+  margin: 0 auto;
+  animation: float-y 5.5s ease-in-out alternate infinite;
+  filter: drop-shadow(0 28px 40px rgba(15, 23, 42, 0.18));
+}
+
+.bezel {
+  border-radius: 36px;
+  padding: 10px;
+  background: linear-gradient(160deg, #1f2937, #0f172a 55%, #111827);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.screen {
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone {
+    animation: none;
+  }
+}

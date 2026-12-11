@@ -1,0 +1,142 @@
+.dialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--cm-text);
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.3);
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: rgba(8, 20, 16, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.body {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.body h2 {
+  margin: 0;
+  padding-right: 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #0b4a2f;
+}
+
+.lead {
+  margin: 0;
+  color: var(--cm-text-secondary);
+  line-height: 1.55;
+}
+
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: #e2e8f0;
+}
+
+.close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.choices {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.choice {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  padding: 1.25rem;
+  border: 1.5px solid rgba(15, 23, 42, 0.1);
+  border-radius: 18px;
+  background: #fff;
+  color: inherit;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.choice:hover,
+.choice:focus-visible {
+  border-color: #0b4a2f;
+  box-shadow: 0 12px 28px rgba(11, 74, 47, 0.14);
+  transform: translateY(-2px);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.25rem;
+  border-radius: 14px;
+  background: #e7f6ee;
+  color: #0b4a2f;
+}
+
+.icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  color: var(--cm-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.action {
+  margin-top: 0.35rem;
+  color: #0b4a2f;
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

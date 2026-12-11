@@ -23,7 +23,7 @@ export function CcnPage() {
             that movement grows — through trust, not advertising.
           </p>
           <div className={styles.ctaRow}>
-            <a className={styles.ctaPrimary} href={COMMUNITY_URLS.join}>
+            <a className={styles.ctaPrimary} href={COMMUNITY_URLS.login}>
               Join the network
             </a>
             <Link className={styles.ctaSecondary} to="/docs/community">
@@ -126,7 +126,7 @@ export function CcnPage() {
             a chapter near you.
           </p>
           <div className={styles.ctaRow}>
-            <a className={styles.ctaPrimaryDark} href={COMMUNITY_URLS.join}>
+            <a className={styles.ctaPrimaryDark} href={COMMUNITY_URLS.login}>
               Join CareMate Community
             </a>
             <Link className={styles.ctaSecondaryDark} to="/docs/community">
