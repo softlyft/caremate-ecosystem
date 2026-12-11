@@ -13,6 +13,7 @@ Same Supabase project as the CareMate mobile app and SoftLyft admin portal. Prov
 | Claim, login, RBAC | [Auth & claim](./auth-claim.md) |
 | Bidirectional connections, verification gate | [Connections](./connections.md) |
 | Org ↔ patient Messages + DMs | [Messaging](./messaging.md) |
+| Verified-org platform API | [Platform API](./platform-api.md) |
 | Private Care Team plans (Paystack) | [Provider plans](./provider-plans.md) |
 | Tables, migrations, RPCs | [Data model](./data-model.md) |
 | Capability modules, appointments, documents | [Modules](./modules.md) |

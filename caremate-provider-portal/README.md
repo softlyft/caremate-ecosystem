@@ -4,7 +4,7 @@ Care Portal for **providers** and **payers**. Provider surface remains a patient
 
 Same Supabase project as the CareMate monorepo. Package folder stays `caremate-provider-portal` (host `app.getcaremate.com`).
 
-**Docs:** [`docs/README.md`](./docs/README.md) — architecture, auth/claim, connections, data model, development, QA.
+**Docs:** [`docs/README.md`](./docs/README.md) — architecture, auth/claim, connections, messaging, platform API, data model, development, QA.
 
 ## Quick start
 

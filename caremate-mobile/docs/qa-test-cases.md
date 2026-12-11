@@ -147,6 +147,22 @@ Manual test suite for CareMate QA. Covers **core tabs**, **domains** (auth, prof
 
 Full portal-side matrix: [`caremate-provider-portal/docs/qa-testing.md`](../../caremate-provider-portal/docs/qa-testing.md).
 
+### 4c. Connection consents (platform API)
+
+These grants are what a verified organisation’s app is allowed to use. Portal cases: [PA-20–PA-47](../../caremate-provider-portal/docs/qa-testing.md#platform-api). Contract: [Platform API](../../caremate-provider-portal/docs/platform-api.md).
+
+| ID | P | Pre | Steps | Expected |
+|----|---|-----|-------|----------|
+| NB-15 | P0 | Approved connection | Open the provider → consents | Messaging is already on. Emergency profile, Health timeline, and Notifications are separate choices. |
+| NB-16 | P0 | Settings → Notifications on. Connection has no Notifications grant. | Leave the connection grant off | The organisation’s notice call is refused. The Settings switch does not grant it. |
+| NB-17 | P0 | Add consent → Notifications → share | Organisation sends a notice | Bell shows the organisation name, then the notice. It does not appear under Home → Messages. |
+| NB-18 | P0 | Revoke Notifications | Organisation sends another notice | Refused. The earlier bell row can remain. |
+| NB-19 | P0 | Emergency profile saved. Grant Emergency profile. | Organisation reads the emergency profile | Blood group, allergies, conditions, insurance, and contacts match what the patient saved. |
+| NB-20 | P0 | Revoke Emergency profile | Organisation reads again | Refused. |
+| NB-21 | P0 | Messaging still on from approve | Organisation sends a message | Home → Messages shows the organisation. The text matches. Reply is delivered back to the organisation’s thread. The bell does not copy the message. |
+| NB-22 | P0 | Revoke messaging | Organisation sends again. Patient tries to reply in the existing thread. | The send is refused. The reply is refused until messaging is granted again. |
+| NB-23 | P1 | Grant Health timeline | Organisation lists the patient | The grant can show on the connection. No API screen or call returns timeline entries. |
+
 ---
 
 ## 4b. Health Insurance Directory (payers)

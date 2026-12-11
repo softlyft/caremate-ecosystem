@@ -21,7 +21,14 @@ patient_provider_connections.shared_scopes  → denormalized permit cache for RL
 | `fhir_category` / `fhir_policy_rule` | FHIR Consent category + OPTIN policy |
 | `data_class` | Logical coverage (`emergency_profile`, …) |
 
-Seeded today: system `emergency` → emergency profile; system `messaging` → secure messaging (auto-granted on connection approve).
+Seeded today:
+
+| Code | Turns on | API |
+|------|----------|-----|
+| `messaging` | Automatic when the connection is approved. The patient may revoke it. | [Platform message](./platform-api.md#message) |
+| `notifications` | Patient opts in. The phone Settings switch is a different control. | [Platform notice](./platform-api.md#notice) |
+| `emergency` | Patient opts in. | [Platform emergency profile](./platform-api.md#emergency-profile) |
+| `health_timeline` | Patient opts in, with a date window. | Listed on the patient call only. No timeline read yet. |
 
 ### `patient_provider_consents` (FHIR Consent mapping)
 
