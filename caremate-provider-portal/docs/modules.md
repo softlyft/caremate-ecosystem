@@ -1,6 +1,10 @@
 # Capability modules
 
-Provider portal features are packaged as **modules** so orgs can turn optional capabilities on without CareMate becoming a full EHR.
+Provider portal features are packaged as **modules**. The [product principle](../../docs/care-portal-product-principle.md) decides which modules may grow.
+
+Appointments already include availability, staff scheduling, a request queue, and check-in. That operational scheduling belongs in CareMateEHR. Leave the shipped screens until a dedicated cleanup, and do not extend them.
+
+Documents may share a file with a connected patient. They must not become the clinical record for a connected EHR or LIS. Laboratory operations belong in CareMate LAB or another LIS. The laboratory module tables were already removed (`20260831150000_drop_provider_laboratory_module.sql`).
 
 ## Catalog
 

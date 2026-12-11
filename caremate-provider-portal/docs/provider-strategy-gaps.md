@@ -2,6 +2,8 @@
 
 Source: **CareMate Provider Platform Strategy v1.0** (`caremate-docs/CareMate Provider Platform Strategy.pdf`), compared to `caremate-provider-portal`, mobile provider engagement, catalog ingest, and Supabase. Captured **August 2026**; **updated 31 Aug 2026** after retiring portal Laboratory module in favor of Documents.
 
+**8 December 2026.** The [Care Portal product principle](../../docs/care-portal-product-principle.md) supersedes the strategy where it places clinical operations in the portal. Scheduling, clinical registration, laboratory operations, pharmacy, clinical records, and clinical billing belong in CareMateEHR, CareMate LAB, or the organisation’s own system. The gap rows below remain a record of what shipped. They are not a backlog to deepen those workflows inside Care Portal.
+
 ## Headline
 
 Strategy aims at a **modular Provider Platform** (core + lab / pharmacy / appointments first) so non-EHR practices can join the PHIN without CareMate becoming “another EHR.”
@@ -70,11 +72,11 @@ Core engagement spine is shipped. Portal now has a **module activation** surface
 
 ## Highest-impact remaining gaps
 
-1. **Patient Registry depth** — register/search/link local identities (intentionally deferred)
-2. **Document intelligence** — extraction/mapping from lab PDFs and prescriptions (deferred)
-3. **Appointments → patient booking / reminders** (mobile + notifications)
-4. **Service → capability packing** — auto-activate modules from catalog services
-5. **EHR FHIR integration path** — live bidirectional exchange
+1. **Integrations** — system registration, SMART and FHIR configuration, and patient-confirmed external identity. CareMate Patient is the SMART client.
+2. **Document purpose** — keep a defined engagement file share; stop treating the vault as the clinical record for a connected system.
+3. **Appointment cleanup** — move operational scheduling, queue, and check-in out of Care Portal into CareMateEHR.
+4. **Service → capability packing** — auto-activate engagement modules from catalog services, within the product principle.
+5. **EHR FHIR integration path** — live exchange through the external integration contract, including CareMateEHR and CareMate LAB.
 
 ## Related docs
 
