@@ -36,6 +36,7 @@ import {
 } from '@/domains/providers/connection-service';
 import { canOpenInMaps, openInExternalMaps } from '@/domains/providers/open-in-maps';
 import { providerRepository } from '@/domains/providers/repository';
+import { getOrganizationSmartClient } from '@/domains/smart/repository';
 import type { ProviderType } from '@/domains/providers/types';
 import { useIsGuest } from '@/hooks/use-current-user-id';
 import { trackProviderViewed } from '@/lib/monitoring/product-analytics';
@@ -92,6 +93,16 @@ export default function ProviderDetailScreen() {
     queryKey: [...QUERY_KEYS.providerConnections, organizationId],
     queryFn: () => providerConnectionService.getConnectionForOrganization(organizationId!),
     enabled: Boolean(organizationId) && !isGuest,
+  });
+
+  const smartClientQuery = useQuery({
+    queryKey: [...QUERY_KEYS.providerConnections, 'smart', organizationId],
+    queryFn: () => getOrganizationSmartClient(organizationId!),
+    enabled:
+      Boolean(organizationId) &&
+      !isGuest &&
+      orgVerifiedQuery.data === true &&
+      connectionQuery.data?.status === 'approved',
   });
 
   const supportedPayersQuery = useQuery({
@@ -479,6 +490,19 @@ export default function ProviderDetailScreen() {
                       {t('nearby.careTeam.manageConnection')}
                     </AppText>
                   </Button>
+                  {smartClientQuery.data ? (
+                    <Button
+                      style={[styles.primaryCta, { backgroundColor: theme.accent }, shadow.soft]}
+                      onPress={() =>
+                        router.push(`/(app)/providers/ehr/${organizationId}` as Href)
+                      }
+                      variant="plain"
+                    >
+                      <AppText variant="button" style={styles.primaryCtaLabel}>
+                        {t('nearby.detail.retrieveRecords')}
+                      </AppText>
+                    </Button>
+                  ) : null}
                 </View>
               ) : connection?.status === 'rejected' ? (
                 <View style={styles.connectBlock}>

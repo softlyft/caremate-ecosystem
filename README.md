@@ -24,7 +24,7 @@ Each service keeps its own README plus a local `docs/` set.
 | `caremate-mobile/` | Mobile experience for patients and families | `caremate-mobile/docs/README.md` | [`CHANGELOG`](./caremate-mobile/CHANGELOG.md) (`1.2.0`) |
 | `caremate-health-data-gateway/` | NestJS PHI trust layer + CareMate AI APIs | `caremate-health-data-gateway/README.md` | [`CHANGELOG`](./caremate-health-data-gateway/CHANGELOG.md) (`0.1.1`) |
 | `caremate-admin-portal/` | SoftLyft staff admin (catalogs, users, billing, ads) | `caremate-admin-portal/docs/README.md` | [`CHANGELOG`](./caremate-admin-portal/CHANGELOG.md) (`0.1.0`) |
-| `caremate-provider-portal/` | Provider org patient engagement (connections, docs, messages) | `caremate-provider-portal/docs/README.md` | [`CHANGELOG`](./caremate-provider-portal/CHANGELOG.md) (`0.1.0`) |
+| `caremate-provider-portal/` | Organisation onboarding, verification, engagement, and interoperability. [Product principle](./docs/care-portal-product-principle.md) | `caremate-provider-portal/docs/README.md` | [`CHANGELOG`](./caremate-provider-portal/CHANGELOG.md) (`0.1.0`) |
 | `caremate-community-portal/` | Contributor community (chapters, events, recognition) | `caremate-community-portal/docs/README.md` | [`CHANGELOG`](./caremate-community-portal/CHANGELOG.md) (`0.1.0`) |
 | `caremate-payment-gateway/` | Hosted Premium checkout (Paystack NGN / Stripe USD) | `caremate-payment-gateway/README.md` | [`CHANGELOG`](./caremate-payment-gateway/CHANGELOG.md) (`0.1.0`) |
 | `caremate-provider-ingestion/` | Provider resource ingest and projection rebuilds | `caremate-provider-ingestion/docs/README.md` | — |
@@ -33,6 +33,7 @@ Each service keeps its own README plus a local `docs/` set.
 | `packages/db-types/` | Shared generated and aliased database types | `packages/db-types/docs/README.md` | — |
 | Amplify hosting | Website, payment, admin, provider, and community portals | [`docs/amplify-hosting.md`](./docs/amplify-hosting.md) | — |
 | Security (non-mobile) | Edge, payment gateway, portals — threat models & controls | [`docs/security.md`](./docs/security.md) | — |
+| Care Portal boundary | Organisation platform. Clinical workflows stay in EHR, LAB, or the external system | [`docs/care-portal-product-principle.md`](./docs/care-portal-product-principle.md) | — |
 
 ## Versioning
 

@@ -2,11 +2,13 @@
 
 ## Positioning
 
-CareMate **Care Portal** is the engagement surface for care-network organizations. The **provider** workspace is a patient engagement channel for orgs listed in the CareMate provider catalog. The **payer** workspace is a parallel stub for insurers / HMOs / payers listed in `payer_organizations`.
+CareMate **Care Portal** is the organisation onboarding, verification, engagement, and interoperability management platform. It is not an EHR, LIS, pharmacy system, or hospital management system. The binding statement is the [Care Portal product principle](../../docs/care-portal-product-principle.md).
 
-Providers keep their clinical / ops systems. CareMate gives them a trusted way to connect with CareMate patients: connections, documents, messages, and appointment requests — on the shared Supabase backend.
+The **provider** workspace serves organisations in the CareMate provider catalog. The **payer** workspace is a parallel stub for insurers / HMOs / payers listed in `payer_organizations`.
 
-Every provider feature should answer: *How does this help providers build and maintain a trusted relationship with their patients?*
+Clinical operations stay in CareMateEHR, CareMate LAB, or the organisation’s own system. Care Portal holds the organisation relationship, consent, and the controls that connect those systems to CareMate Patient. Engagement today is connections, messages, and a document share that must not grow into a second clinical record.
+
+Every provider feature should answer: *How does this help the organisation establish and manage its relationship with CareMate and with its patients?*
 
 ## Package
 
@@ -88,10 +90,11 @@ Legacy profile columns `phone`, `address`, and `services_offered` are no longer 
 - Server Components by default; Server Actions for mutations
 - Modular `domains/*` repositories + actions; `components/` for UI
 - Organization-level isolation via RLS (`is_provider_org_member`, `can_write_provider_org`, `can_manage_provider_org`)
-- Connections + activity log are the spine for future HMS / referral integrations
+- Connections, consent, and integration configuration are the spine. Clinical workflows stay outside this package.
 
 ## Related
 
+- [Product principle](../../docs/care-portal-product-principle.md)
 - [Auth & claim](./auth-claim.md)
 - [Connections](./connections.md)
 - [Messaging](./messaging.md)
