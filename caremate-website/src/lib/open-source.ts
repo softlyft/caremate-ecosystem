@@ -62,6 +62,7 @@ export const OPEN_SOURCE_REPOS: readonly OpenSourceRepo[] = [
     description:
       'A SMART on FHIR client for a patient’s own chart. It is a public client that signs in with PKCE and asks for the patient’s own launch context and read access to their own records.',
     language: 'TypeScript',
+    license: 'Apache-2.0',
   },
 ];
 
@@ -196,7 +197,7 @@ export const OPEN_SOURCE_LANDING: LandingContent = {
       {
         question: 'What licence do the repositories use?',
         answer:
-          'The infrastructure, EHR and LIS repositories are licensed Apache 2.0. Check the licence information in each repository before you use it.',
+          'All four repositories are licensed Apache 2.0. Each one carries a LICENSE file, so check it before you use the code.',
       },
       {
         question: 'Do the repositories contain patient data?',
