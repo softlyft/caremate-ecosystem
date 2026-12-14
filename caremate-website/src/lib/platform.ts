@@ -30,7 +30,7 @@ export type PlatformPage = {
   /** Product visual beside the page introduction. */
   visual?: 'app';
   /** Render a dedicated landing page component instead of the generic page. */
-  landing?: 'ehr' | 'lab' | 'integration' | 'interoperability' | 'intelligence' | 'patient';
+  landing?: 'ehr' | 'lab' | 'integration' | 'interoperability' | 'intelligence' | 'patient' | 'developerApi' | 'developers' | 'carePortal' | 'payers' | 'patients' | 'openSource';
 };
 
 export const PLATFORM_LAYERS: {
@@ -174,6 +174,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
     status: 'Live',
     embed: 'provider',
     homeCard: true,
+    landing: 'carePortal',
     seoTitle: 'Care Portal for organisations building on CareMate',
     seoDescription:
       'Care Portal connects providers, payers, startups and other organisations with CareMate patients and the platform, with verification and patient consent.',
@@ -200,9 +201,10 @@ export const PLATFORM_PAGES: PlatformPage[] = [
     audience: 'Developers, digital health startups, and technology partners.',
     status: 'Beta',
     homeCard: true,
+    landing: 'developerApi',
     seoTitle: 'Healthcare developer API (beta)',
     seoDescription:
-      'The CareMate Developer API is in beta for verified organisations that need controlled, consent-based access to approved platform capabilities.',
+      'The CareMate Developer API is a beta healthcare API for verified organisations: reach connected patients with notices, messages and shared emergency profiles.',
     links: [
       { to: '/developers', label: 'For developers' },
       { to: `${CONTACT}?subject=CareMate%20developer%20access`, label: 'Request developer access' },
@@ -322,6 +324,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
       'The CareMate interoperability gateway provides standards-based, permission-aware exchange for approved partner systems. SMART on FHIR has been tested with a compatible application.',
     links: [
       { to: '/interoperability/fhir', label: 'FHIR and SMART on FHIR' },
+      { to: '/open-source', label: 'Open source' },
       { to: '/providers', label: 'For providers' },
     ],
   },
@@ -345,6 +348,28 @@ export const PLATFORM_PAGES: PlatformPage[] = [
     links: [
       { to: '/interoperability/gateway', label: 'Interoperability gateway' },
       { to: '/ehr', label: 'EHR' },
+      { to: '/open-source', label: 'Open source' },
+    ],
+  },
+  {
+    path: '/open-source',
+    name: 'Open source',
+    layer: 'interoperability',
+    eyebrow: 'Open source',
+    headline: 'The open source interoperability layer behind CareMate.',
+    summary:
+      'CareMate’s interoperability layer is built on Medplum and published as four repositories: the infrastructure, CareMate EHR, CareMate LIS, and a SMART on FHIR client for a patient’s own chart.',
+    paragraphs: [
+      'The repositories hold code and deployment templates, not patient data. Running them is the operator’s responsibility.',
+    ],
+    audience: 'Developers, implementers and healthcare organisations that want to host or build on the layer.',
+    landing: 'openSource',
+    seoTitle: 'Open source healthcare interoperability',
+    seoDescription:
+      'CareMate’s open source interoperability layer: Medplum hosting, EHR, laboratory information system and a SMART on FHIR patient client, on GitHub.',
+    links: [
+      { to: '/interoperability', label: 'Interoperability' },
+      { to: '/interoperability/fhir', label: 'FHIR and SMART on FHIR' },
     ],
   },
   {
@@ -483,6 +508,7 @@ export const PLATFORM_PAGES: PlatformPage[] = [
       'The app is the patient entry point into the Personal Health Intelligence Network. Connecting a healthcare organisation, when you choose to, is how authorised clinical information can join that picture.',
     ],
     embed: 'patient',
+    landing: 'patients',
     seoTitle: 'Health app for patients and families',
     seoDescription:
       'CareMate for patients and families: an offline-first app for emergency details, nearby care, health articles, messages, family profiles and health trackers.',
@@ -504,9 +530,10 @@ export const PLATFORM_PAGES: PlatformPage[] = [
       'The Developer API is in beta. Access follows organisation verification and patient consent. There is no public unrestricted dataset.',
     ],
     audience: 'Developers, digital health startups, and technology partners.',
+    landing: 'developers',
     seoTitle: 'Healthcare API for developers',
     seoDescription:
-      'Build on CareMate with the beta Developer API, FHIR and SMART on FHIR for verified organisations and permissioned access to health information.',
+      'Build healthcare services on CareMate: a beta developer API, FHIR and SMART on FHIR for verified organisations, with patient consent on every call.',
     links: [
       { to: '/integration/developer-api', label: 'Developer API' },
       { to: `${CONTACT}?subject=CareMate%20developer%20access`, label: 'Request developer access' },
@@ -524,9 +551,10 @@ export const PLATFORM_PAGES: PlatformPage[] = [
       'Payer Support Team plans are available for health insurers and payers that message and coordinate with connected patients. A broader institutional partnership starts with a conversation. This page does not promise savings or clinical outcomes.',
     ],
     audience: 'Payers, insurers, and institutional partners.',
+    landing: 'payers',
     seoTitle: 'Platform for payers and insurers',
     seoDescription:
-      'CareMate for payers, HMOs and institutions: Support Team plans today and a path to wider partnerships in connected healthcare services and data exchange.',
+      'CareMate for payers, HMOs and institutions: free messaging with connected patients, Support Team plans, and a path to wider partnerships.',
     links: [
       { to: '/payers/pricing', label: 'Payer plans' },
       { to: `${CONTACT}?subject=CareMate%20partnership`, label: 'Discuss a partnership' },

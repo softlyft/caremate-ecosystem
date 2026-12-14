@@ -17,7 +17,7 @@ Connect people, providers and applications. Patient app, Care Portal, developer 
 - [Integration](https://getcaremate.com/integration): CareMate Integration connects the patient app, Care Portal, messaging and the Developer API so people, providers and applications can work together.
 - [Patient app](https://getcaremate.com/integration/patient-app) (Live): The CareMate app for iOS and Android: an offline-first personal and family health app with an emergency profile, nearby care, health articles and trackers.
 - [Care Portal](https://getcaremate.com/integration/care-portal) (Live): Care Portal connects providers, payers, startups and other organisations with CareMate patients and the platform, with verification and patient consent.
-- [Developer API](https://getcaremate.com/integration/developer-api) (Beta): The CareMate Developer API is in beta for verified organisations that need controlled, consent-based access to approved platform capabilities.
+- [Developer API](https://getcaremate.com/integration/developer-api) (Beta): The CareMate Developer API is a beta healthcare API for verified organisations: reach connected patients with notices, messages and shared emergency profiles.
 - [Messaging](https://getcaremate.com/integration/messaging) (Live): CareMate messaging connects patients with the clinics, laboratories and organisations they have agreed to hear from, in two-way threads.
 
 ### Interoperability
@@ -29,6 +29,7 @@ Connect healthcare systems and information. EHR, laboratory information systems,
 - [Laboratory information system](https://getcaremate.com/lab) (Live): CareMate LIS is a laboratory information system for test orders, samples, worklists and results, connected to CareMate EHR and the platform on FHIR R4.
 - [Interoperability gateway](https://getcaremate.com/interoperability/gateway) (Tested): The CareMate interoperability gateway provides standards-based, permission-aware exchange for approved partner systems. SMART on FHIR has been tested with a compatible application.
 - [FHIR and SMART on FHIR](https://getcaremate.com/interoperability/fhir) (Tested): CareMate uses FHIR R4 and SMART on FHIR for patient-authorised access to health information. The flow has been tested with a compatible application and sandbox.
+- [Open source](https://getcaremate.com/open-source): CareMate’s open source interoperability layer: Medplum hosting, EHR, laboratory information system and a SMART on FHIR patient client, on GitHub.
 - [Offline-capable workflows](https://getcaremate.com/interoperability/offline) (Planned): Offline-capable desktop workflows for CareMate EHR and LIS are a planned direction for facilities with unreliable connectivity, not a released product.
 
 ### Intelligence
@@ -45,8 +46,8 @@ Make connected health information more useful. Health insights, analytics and fu
 
 - [For providers](https://getcaremate.com/providers): Care Portal, EHR and laboratory information system for clinics, hospitals, pharmacies and laboratories.
 - [For patients](https://getcaremate.com/patients): CareMate for patients and families: an offline-first app for emergency details, nearby care, health articles, messages, family profiles and health trackers.
-- [For developers](https://getcaremate.com/developers): Build on CareMate with the beta Developer API, FHIR and SMART on FHIR for verified organisations and permissioned access to health information.
-- [For payers and institutions](https://getcaremate.com/payers): CareMate for payers, HMOs and institutions: Support Team plans today and a path to wider partnerships in connected healthcare services and data exchange.
+- [For developers](https://getcaremate.com/developers): Build healthcare services on CareMate: a beta developer API, FHIR and SMART on FHIR for verified organisations, with patient consent on every call.
+- [For payers and institutions](https://getcaremate.com/payers): CareMate for payers, HMOs and institutions: free messaging with connected patients, Support Team plans, and a path to wider partnerships.
 - [Contact](https://getcaremate.com/contact): Contact CareMate about the app, a provider deployment, developer access, or a partnership.
 - [Provider plans](https://getcaremate.com/providers/pricing): Care Portal plans for healthcare organisations.
 - [Payer plans](https://getcaremate.com/payers/pricing): Support Team plans for payers and insurers.
@@ -101,6 +102,54 @@ The consumer mobile experience is the way a person enters the network: emergency
 **Is there a health app that keeps my emergency information available offline?** Yes. The CareMate app keeps an emergency profile on your phone, with blood group, genotype, allergies, medications and emergency contacts, so you can open it without an internet connection and share it when it counts.
 
 **What is the CareMate app?** CareMate is a personal and family health app for iOS and Android. It keeps emergency details, nearby care, trusted health articles, messages and personal health trackers in one place.
+
+### CareMate Developer API (https://getcaremate.com/integration/developer-api)
+
+A verified organisation registers an app in Care Portal and uses the API to reach the patients who have approved a connection: list them, send a notice or a message, and read an emergency profile when the patient has shared it.
+
+**What is the CareMate Developer API?** It is a beta healthcare API for verified organisations. An app registered in Care Portal can list the patients connected to the organisation, send them notices and messages, and read an emergency profile the patient has chosen to share.
+
+**Who can use the Developer API?** Verified organisations with a Care Portal account: providers, payers, startups and other third parties building on CareMate. Registered apps are created by an owner or administrator of the organisation. To start, ask for developer access.
+
+### CareMate for developers (https://getcaremate.com/developers)
+
+Registered, verified organisations can use approved CareMate APIs and services to build or connect specialised applications, subject to permissions and platform requirements.
+
+**Is there a CareMate API for developers?** Yes, in beta. A verified organisation can register an app in Care Portal and use the Developer API to reach its connected patients with notices and messages, and to read an emergency profile the patient has shared.
+
+**Who can get access to the CareMate API?** Verified organisations: providers, payers, startups and other technology partners with a Care Portal account. Individual developers work through the organisation they build for.
+
+### Care Portal (https://getcaremate.com/integration/care-portal)
+
+Care Portal is how a verified organisation works with CareMate. Healthcare providers, payers, startups and other third-party organisations use it to manage staff, connect with patients, and integrate or build on the platform.
+
+**What is CareMate Care Portal?** Care Portal is the web portal where a verified organisation works with CareMate. It manages staff and patient connections, supports messages, documents and appointment requests, and is where an organisation registers to integrate or build on the platform.
+
+**Who can use Care Portal?** Healthcare providers, payers, startups and other third-party organisations that connect with CareMate patients or integrate and build on CareMate. Each organisation is verified before it can work with patients.
+
+### CareMate for payers (https://getcaremate.com/payers)
+
+Payers and institutions can explore CareMate as infrastructure for connected services, data exchange, and engagement with members who already use CareMate.
+
+**What does CareMate offer health insurers and payers?** Payers can claim their organisation in Care Portal, message the patients who have connected to them at no charge, and subscribe to Support Team plans so designated staff chat one to one with connected patients. Wider partnerships on connected services and data exchange start with a conversation.
+
+**Is messaging connected patients free for payers?** Yes. Messaging connected patients from the organisation inbox never requires a paid plan. Support Team plans add one-to-one chat for designated staff.
+
+### CareMate for patients (https://getcaremate.com/patients)
+
+Use CareMate to keep emergency details, nearby care, Learn, messages, and personal trackers together, including when you are offline.
+
+**Is there a health app for me and my family?** CareMate is a personal and family health app for iOS and Android. It keeps emergency details, nearby care, trusted health articles, messages and personal health trackers in one place, with family profiles for the people you look after.
+
+**Is CareMate free?** Yes, there is a free plan. You can also open the app as a guest. Premium expands medication, checkup, immunization and family limits, and the plans are on the app pricing page.
+
+### CareMate open source (https://getcaremate.com/open-source)
+
+CareMate’s interoperability layer is built on Medplum, an open source FHIR platform, and published as four repositories: the infrastructure to host the server, CareMate EHR, CareMate LIS, and a SMART on FHIR client for a patient’s own chart.
+
+**Is CareMate open source?** CareMate’s interoperability layer is. Four repositories are public on GitHub: the infrastructure that hosts the Medplum server, CareMate EHR, CareMate LIS, and a SMART on FHIR client for a patient’s own chart. Other CareMate products are not part of this release.
+
+**What is the CareMate interoperability layer built on?** Medplum, an open source FHIR platform. CareMate EHR and LIS are built on Medplum’s open source provider app, and the infrastructure repository deploys the official Medplum server image without changes.
 
 ## Frequently asked questions
 

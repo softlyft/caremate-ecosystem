@@ -231,6 +231,11 @@ export const INTEROPERABILITY_LANDING: LandingContent = {
         status: 'Planned',
       },
       {
+        title: 'Open source',
+        text: 'The EHR, laboratory system, patient web client and hosting infrastructure are public on GitHub, built on Medplum.',
+        to: '/open-source',
+      },
+      {
         title: 'Patient app',
         text: 'Patients can authorise the CareMate app to read their chart, with no special access path.',
         to: '/integration/patient-app',

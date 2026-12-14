@@ -20,6 +20,7 @@ const FOOTER_COLUMNS = [
       { to: '/integration/developer-api', label: 'Developer API' },
       { to: '/ehr', label: 'EHR' },
       { to: '/lab', label: 'Laboratory information system' },
+      { to: '/open-source', label: 'Open source' },
     ],
   },
   {

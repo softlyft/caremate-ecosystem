@@ -189,7 +189,7 @@ function render({ seo, path, body }) {
   let html = stripManagedHead(template);
   html = html.replace(
     '</head>',
-    `${headBlock({ ...seo, path, imageAlt: landingByPath.get(path)?.image.alt })}\n  </head>`,
+    `${headBlock({ ...seo, path, imageAlt: landingByPath.get(path)?.image?.alt })}\n  </head>`,
   );
   html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    <noscript>\n${body}\n    </noscript>`);
   return html;

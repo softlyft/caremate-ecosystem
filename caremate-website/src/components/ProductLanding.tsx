@@ -17,6 +17,22 @@ function CtaLink({ cta, className }: { cta: LandingCta; className: string }) {
   );
 }
 
+/** Card link: a plain anchor for mailto and external targets, a router link otherwise. */
+function CardLink({ to }: { to: string }) {
+  const external = /^(mailto:|https?:)/.test(to);
+  return external ? (
+    <a href={to}>
+      {to.startsWith('mailto:')
+        ? 'Get in touch'
+        : to.startsWith('https://github.com/')
+          ? 'View on GitHub'
+          : 'Learn more'}
+    </a>
+  ) : (
+    <Link to={to}>Learn more</Link>
+  );
+}
+
 /** Three-up grids for multiples of three, four-up otherwise. */
 const gridFor = (count: number, three: string, four: string) => (count % 3 === 0 ? three : four);
 
@@ -24,7 +40,7 @@ const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export function ProductLanding({ content }: { content: LandingContent }) {
   const id = slug(content.name);
-  const { image } = content;
+  const { image, panel } = content;
 
   return (
     <main>
@@ -58,21 +74,39 @@ export function ProductLanding({ content }: { content: LandingContent }) {
             </div>
           </div>
 
-          <div className={styles.heroStage}>
-            <figure className={`${styles.figure} ${image.height > image.width ? styles.figurePortrait : ''}`}>
-              <picture>
-                <source srcSet={image.webp} type="image/webp" />
-                <img
-                  src={image.jpg}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  className={styles.image}
-                  fetchPriority="high"
-                  decoding="async"
-                />
-              </picture>
-            </figure>
+          <div className={`${styles.heroStage} ${image ? '' : styles.heroStagePanel}`}>
+            {image ? (
+              <figure
+                className={`${styles.figure} ${image.height > image.width ? styles.figurePortrait : ''}`}
+              >
+                <picture>
+                  <source srcSet={image.webp} type="image/webp" />
+                  <img
+                    src={image.jpg}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    className={styles.image}
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </picture>
+              </figure>
+            ) : null}
+            {!image && panel ? (
+              <aside className={styles.panel} aria-labelledby={`${id}-panel-heading`}>
+                <h2 id={`${id}-panel-heading`}>{panel.heading}</h2>
+                <p>{panel.intro}</p>
+                <ol>
+                  {panel.steps.map((step) => (
+                    <li key={step.title}>
+                      <strong>{step.title}</strong>
+                      <span>{step.text}</span>
+                    </li>
+                  ))}
+                </ol>
+              </aside>
+            ) : null}
           </div>
         </div>
       </section>
@@ -83,7 +117,9 @@ export function ProductLanding({ content }: { content: LandingContent }) {
           <h2 id={`${id}-workflows-heading`}>{content.workflows.heading}</h2>
           <p>{content.workflows.intro}</p>
         </div>
-        <div className={gridFor(content.workflows.items.length, styles.cardGrid, styles.cardGridFour)}>
+        <div
+          className={gridFor(content.workflows.items.length, styles.cardGrid, styles.cardGridFour)}
+        >
           {content.workflows.items.map((item, index) => (
             <article key={item.title} className={styles.card}>
               <span className={styles.index}>{String(index + 1).padStart(2, '0')}</span>
@@ -92,7 +128,7 @@ export function ProductLanding({ content }: { content: LandingContent }) {
                 {item.status ? <StatusLabel status={item.status} /> : null}
               </div>
               <p>{item.text}</p>
-              {item.to ? <Link to={item.to}>Learn more</Link> : null}
+              {item.to ? <CardLink to={item.to} /> : null}
             </article>
           ))}
         </div>
@@ -105,11 +141,17 @@ export function ProductLanding({ content }: { content: LandingContent }) {
             <h2 id={`${id}-extra-heading`}>{content.extra.heading}</h2>
             <p>{content.extra.intro}</p>
           </div>
-          <div className={gridFor(content.extra.items.length, styles.cardGrid, styles.cardGridFour)}>
+          <div
+            className={gridFor(content.extra.items.length, styles.cardGrid, styles.cardGridFour)}
+          >
             {content.extra.items.map((item) => (
               <article key={item.title} className={styles.card}>
-                <h3>{item.title}</h3>
+                <div className={styles.cardHead}>
+                  <h3>{item.title}</h3>
+                  {item.status ? <StatusLabel status={item.status} /> : null}
+                </div>
                 <p>{item.text}</p>
+                {item.to ? <CardLink to={item.to} /> : null}
               </article>
             ))}
           </div>
@@ -130,7 +172,7 @@ export function ProductLanding({ content }: { content: LandingContent }) {
             <article key={item.title} className={styles.card}>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
-              <Link to={item.to}>Learn more</Link>
+              <CardLink to={item.to} />
             </article>
           ))}
         </div>
@@ -144,7 +186,9 @@ export function ProductLanding({ content }: { content: LandingContent }) {
           <p className={styles.sectionEyebrow}>Design</p>
           <h2 id={`${id}-principles-heading`}>{content.principles.heading}</h2>
         </div>
-        <div className={gridFor(content.principles.items.length, styles.cardGrid, styles.cardGridFour)}>
+        <div
+          className={gridFor(content.principles.items.length, styles.cardGrid, styles.cardGridFour)}
+        >
           {content.principles.items.map((item) => (
             <article key={item.title} className={styles.card}>
               <h3>{item.title}</h3>
