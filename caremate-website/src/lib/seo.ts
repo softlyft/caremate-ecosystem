@@ -2,6 +2,7 @@ import { BRAND, CORE_FEATURES, PHIN, SITE_URL } from '@/lib/brand';
 import { HOME_FAQ } from '@/lib/faq';
 import type { LandingContent } from '@/lib/landing';
 import { LANDINGS } from '@/lib/landings';
+import { APACHE_LICENSE_URL, OPEN_SOURCE_REPOS } from '@/lib/open-source';
 import { PLATFORM_LAYERS, PLATFORM_PAGES, type PlatformPage } from '@/lib/platform';
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/caremate-platform.jpg`;
@@ -279,6 +280,11 @@ const LANDING_ABOUT: Record<string, Record<string, unknown>[]> = {
     SMART_ENTITY,
   ],
   '/integration': [FHIR_ENTITY],
+  '/open-source': [
+    { '@type': 'Thing', name: 'Medplum', sameAs: 'https://www.medplum.com/' },
+    FHIR_ENTITY,
+    SMART_ENTITY,
+  ],
   '/integration/patient-app': [
     {
       '@type': 'Thing',
@@ -294,6 +300,26 @@ function applicationJsonLd(landing: LandingContent): Record<string, unknown> | n
     return {
       ...softwareApplicationJsonLd(),
       featureList: CORE_FEATURES.map((feature) => feature.title),
+    };
+  }
+  if (landing.path === '/open-source') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'CareMate open source repositories',
+      itemListElement: OPEN_SOURCE_REPOS.map((repo, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'SoftwareSourceCode',
+          name: repo.name,
+          description: repo.description,
+          codeRepository: repo.url,
+          programmingLanguage: repo.language,
+          ...(repo.license ? { license: APACHE_LICENSE_URL } : {}),
+          author: { '@id': ORGANIZATION_ID },
+        },
+      })),
     };
   }
   if (landing.path === '/ehr' || landing.path === '/lab') {
@@ -319,7 +345,7 @@ for (const landing of Object.values(LANDINGS)) {
   const application = applicationJsonLd(landing);
   STATIC_PAGE_SEO[landing.path] = {
     ...base,
-    image: `${SITE_URL}${landing.image.jpg}`,
+    ...(landing.image ? { image: `${SITE_URL}${landing.image.jpg}` } : {}),
     jsonLd: [
       about ? { ...webPage, about: [{ '@id': ORGANIZATION_ID }, ...about] } : webPage,
       ...rest,

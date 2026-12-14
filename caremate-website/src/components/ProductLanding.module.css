@@ -152,10 +152,87 @@
   justify-content: center;
 }
 
+.heroStagePanel {
+  display: flex;
+}
+
 .figure {
   width: 100%;
   max-width: 54rem;
   margin: 0;
+}
+
+.panel {
+  width: 100%;
+  max-width: 34rem;
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.6rem 1.5rem;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid rgba(11, 74, 47, 0.14);
+  box-shadow: 0 24px 60px rgba(11, 74, 47, 0.12);
+}
+
+.panel h2 {
+  margin: 0;
+  color: #0b4a2f;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.panel > p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.panel ol {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.panel li {
+  position: relative;
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.7rem 0.9rem 0.7rem 3.1rem;
+  border-radius: 14px;
+  background: #f4fbf7;
+  counter-increment: step;
+}
+
+.panel li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0.9rem;
+  top: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #0b4a2f;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.panel li strong {
+  color: #0f2419;
+  font-size: 0.95rem;
+}
+
+.panel li span {
+  color: #4b5563;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .figurePortrait {
@@ -350,16 +427,16 @@
 }
 
 @media (min-width: 720px) {
+  .heroStage {
+    display: flex;
+  }
+
   .heroGrid,
   .section,
   .sectionAlt,
   .closing {
     padding-left: var(--space-lg);
     padding-right: var(--space-lg);
-  }
-
-  .heroStage {
-    display: flex;
   }
 
   .cardGrid,

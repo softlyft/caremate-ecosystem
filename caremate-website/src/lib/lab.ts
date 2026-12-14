@@ -29,6 +29,11 @@ export const LAB_FAQ = [
       'CareMate LIS is a laboratory information system for independent laboratories and laboratory organisations. It handles test orders, samples, worklists and results, and it connects laboratory information with the wider CareMate platform.',
   },
   {
+    question: 'Is CareMate LIS open source?',
+    answer:
+      'Yes. The CareMate LIS code is public on GitHub under the Apache 2.0 licence. It is built on the same Medplum foundation as CareMate EHR and works with a Medplum FHIR server, which you can host yourself with the CareMate infrastructure repository. Publishing the code is not a certification, and an organisation that runs it is responsible for its own security and compliance.',
+  },
+  {
     question: 'Is CareMate LIS live?',
     answer:
       'Yes. The CareMate LIS web application is deployed and available. It currently requires an internet connection. Offline-capable desktop workflows for selected laboratory and EHR workflows are planned and are not a released product.',
@@ -127,6 +132,11 @@ export const LAB_LANDING: LandingContent = {
         title: 'Interoperability',
         text: 'The layer of CareMate that connects records, laboratories and approved partner systems.',
         to: '/interoperability',
+      },
+      {
+        title: 'Open source',
+        text: 'The code for CareMate LIS is on GitHub, built on Medplum.',
+        to: '/open-source',
       },
     ],
   },

@@ -74,6 +74,11 @@ export const EHR_CONNECTIONS = [
     text: 'Patients can authorise the app to read their chart. It has no special access path.',
     to: '/integration/patient-app',
   },
+  {
+    title: 'Open source',
+    text: 'The code for CareMate EHR is on GitHub, built on Medplum.',
+    to: '/open-source',
+  },
 ] as const;
 
 export const EHR_PRINCIPLES = [
@@ -125,6 +130,11 @@ export const EHR_FAQ = [
     question: 'Can patients see their records in the CareMate app?',
     answer:
       'A patient can authorise the CareMate app to read their chart through the same SMART on FHIR flow as any other application. The app has no special access path, and the flow is not a production integration with every hospital system.',
+  },
+  {
+    question: 'Is CareMate EHR open source?',
+    answer:
+      'Yes. The CareMate EHR code is public on GitHub under the Apache 2.0 licence. It is built on Medplum’s open source provider app and works with a Medplum FHIR server, which you can host yourself with the CareMate infrastructure repository. Publishing the code is not a certification, and an organisation that runs it is responsible for its own security and compliance.',
   },
   {
     question: 'Does CareMate EHR work offline?',

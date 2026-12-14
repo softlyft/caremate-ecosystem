@@ -39,7 +39,10 @@ export interface LandingContent {
   /** Platform layer the product belongs to, shown beside the eyebrow. */
   layer: LandingCta;
   secondaryCta: LandingCta;
-  image: { webp: string; jpg: string; width: number; height: number; alt: string };
+  /** Hero artwork. Pages without artwork use `panel` instead. */
+  image?: { webp: string; jpg: string; width: number; height: number; alt: string };
+  /** Hero panel shown in place of artwork: an ordered list of checks or steps. */
+  panel?: { heading: string; intro: string; steps: readonly LandingItem[] };
   highlights: readonly LandingItem[];
   workflows: { eyebrow: string; heading: string; intro: string; items: readonly LandingItem[] };
   /** Optional second card section after the workflows. */
